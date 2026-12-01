@@ -10,7 +10,7 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 | --- | --- |
 | 1. Hardware y versiones | ✅ **Guante y robot:** placas llegadas y **completamente soldadas/armadas** (2026-11-20). Falta comprar solo C2 (guante, 100 nF 0805) y MT3608 |
 | 2. Dos placas por USB | ✅ Ambas cargan programa; MAC de la receptora conocida |
-| 3. MPU | **Botones del guante ya funcionan** (2026-11-20, pines corregidos). **El módulo MPU6050 de la placa armada se dañó** (SCL atorado en 0V) al manipular la placa para revisar los botones; descartado cableado/código/soldadura con escáner I2C, continuidad y voltaje DC. La usuaria compró un MPU6050 de reemplazo (2026-11-30); pendiente soldarlo y volver a probar |
+| 3. MPU | ✅ **Botones del guante funcionan** (2026-11-20, pines corregidos). El MPU6050 original de la primera placa se dañó (SCL atorado en 0V); la usuaria soldó el MPU6050 de reemplazo en una placa nueva del guante y el escáner I2C ya lo detecta en **0x68**, estable (2026-12-01). Falta probar botones + MPU juntos con el sketch principal |
 | 4. ESP-NOW sin motores | ✅ Enlace verificado con mensajes de texto (0 % pérdida). Falta implementar el paquete binario de la guía |
 | 5. Motor DC aislado | ⏭ Cuando esté la placa |
 | 6–12 | Pendientes |
@@ -68,7 +68,8 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 - [x] Guante: con el multímetro en continuidad, GND contra los pines 6, 7, 8 y 9 de J5. No debe pitar sin presionar y sí presionando el botón. Hacerlo **antes** de poner la ESP32. (confirmado 2026-11-20: botones funcionan)
 - [ ] Guante: confirmar con el multímetro que la pata central de SW1 es la común.
 - [ ] Guante: ajustar el MT3608 a **5.0 V antes** de conectarlo a J4. Revisar la polaridad de J4.
-- [ ] **Guante: soldar el MPU6050 de reemplazo** (comprado 2026-11-20, el módulo anterior quedó dañado — SCL atorado en 0V) y volver a correr `i2c_scanner_guante.ino` para confirmar que aparece en 0x68/0x69 antes de probar el sketch principal.
+- [x] Guante: soldar el MPU6050 de reemplazo en la placa nueva y correr `i2c_scanner_guante.ino` (confirmado 2026-12-01: aparece en 0x68, estable).
+- [ ] Guante: con el MPU ya detectado, subir `mouseconadapparagarra.ino` (sketch principal) y probar botones + MPU juntos en la placa nueva.
 - [ ] Robot armado: revisar el RSSI con `pruebareceptora` (≈ −60/−70 dBm y 0 % de pérdida), porque la placa no tiene recorte de cobre bajo la antena.
 
 **Datos por confirmar**
@@ -201,6 +202,8 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 - Hallazgo menor sin corregir (solo informativo): `docs/revision_pcb/VERIFICACION_ESQUEMATICO_FINAL_3_agentes.md` (2026-10-23) trae un snippet de firmware con los pines de la garra viejos (`AIN1=4, PWM=15`), de antes del intercambio IO15/IO4 del 2026-10-24. No es la fuente de verdad, no se tocó.
 - `CLAUDE.md` se actualiza con el flujo de sincronización del repo (pull antes de empezar, commit + push al terminar cada sesión con avances), para que ambas computadoras/sesiones de Claude vean siempre el mismo estado.
 - Se agrega `firmware/` al repo con copia de los 4 sketches reales (`mouseconadapparagarra.ino`, `pruebareceptora.ino`, `i2c_scanner_guante.ino`, `air_mouse.ino` histórico), copiados desde `Documents\Arduino\...`. Los proyectos de Altium (robot) y KiCad (guante) **no se subieron**: la usuaria los agregará ella misma desde la otra computadora. Las bibliotecas (`Adafruit_MPU6050`, `ESP32_BLE_Mouse`) tampoco están en el repo; instalar aparte.
+- Un colaborador ("Jordi") subió al mismo repo, en paralelo, el proyecto KiCad completo del guante (`kicad_guante/`, con esquemático/PCB/Gerbers/BOM/CPL) y una nueva regla de registro de chats por sesión en `docs/chats/`. Se fusionó sin conflictos.
+- **MPU6050: la usuaria soldó el módulo de reemplazo en una placa nueva del guante y corrió `i2c_scanner_guante.ino`.** El escáner detecta el MPU en **0x68**, de forma estable (varias lecturas seguidas, cada 2 s). Fase 3 (MPU) queda confirmada a nivel de bus I2C; falta subir el sketch principal (`mouseconadapparagarra.ino`) y probar botones + MPU juntos en esta placa nueva.
 
 ### 2026-11-30
 - La usuaria compró el módulo MPU6050 de reemplazo (ver entrada 2026-11-20, diagnóstico del módulo dañado). Pendiente: soldarlo a la placa del guante y volver a correr el escáner I2C / el sketch principal para confirmar que ya se detecta.
