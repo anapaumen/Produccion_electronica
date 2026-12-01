@@ -23,3 +23,11 @@ Registro de lo que la usuaria dijo y de lo que se hizo. Mantener en este formato
    - `fp-lib-table`/`sym-lib-table` apuntaban a `C:/Users/jorge/...KiCad_Esp32.pretty` (inexistente y sin uso en el diseño): se vaciaron.
    - Se dejaron de versionar `*.lck` y `*.kicad_prl` (`.gitignore`) y se fijó LF para archivos KiCad (`.gitattributes`).
    - Regla: cerrar KiCad antes de pull/push; no editar el mismo `.kicad_pcb/.kicad_sch` a la vez en dos PCs (no se pueden fusionar).
+
+## Revisión del KiCad del guante y plan de mediciones
+6. Usuaria: "haremos pruebas de todo, tengo un multímetro Hioki; lo que me falta soldar es la resistencia (R1, flex) y un capacitor (C2); revisa el KiCad esquemático y PCB y dime si entiendes todo; quiero descubrir por qué se quemó el MPU anterior; ya conecté uno nuevo; lo único que no está puesto es R1, C2 y la pantalla; hagamos mediciones."
+7. Claude revisó (netlist exportada con kicad-cli 10.0.5, render del PCB): el diseño coincide con la documentación.
+   - J5 (izq. DevKit): 4=IO34 FLEX, 6=IO32 BTN_IZQ, 7=IO33 BTN_D, 8=IO25 BTN_RUEDA, 9=IO26 SW5, 14=GND, 15=VIN. J6 (der.): 1=3V3, 2=GND, 6=IO16 DC, 7=IO17 RES, 8=IO5 SDA(MOSI), 9=IO18 SCK, 11=IO21 SDA_MPU, 14=IO22 SCL_MPU.
+   - J1 pantalla: 1 GND, 2 VCC(3.3V), 3 SCK, 4 SDA, 5 RES, 6 DC, 7 BLK(3.3V). J3 flex: 1=3.3V, 2=FLEX. R1 47k entre FLEX y GND; C2 100nF entre FLEX y GND. C1 470µF entre 3.3V y GND. SW1: pin1 (común)→VIN, pin3→J4.1.
+   - **J2 (MPU, 8 pines, vertical, rotado 180°):** pin 8 = +3.3V (VCC), 7 = GND, 6 = SCL, 5 = SDA, pines 1-4 sin conexión (XDA, XCL, AD0, INT del GY-521). En el PCB el pin 8 queda ARRIBA (y=146.84 mm) y el pin 1 abajo (y=164.62 mm) al verlo con los dedos hacia arriba. El módulo GY-521 (VCC,GND,SCL,SDA,XDA,XCL,AD0,INT) debe entrar con VCC en el pin 8. **La serigrafía NO tiene texto de orientación (solo designadores)**: hipótesis de causa del MPU quemado = módulo insertado al revés (3.3V caería en INT y GND en AD0, con el chip sin alimentar por VCC). A confirmar con mediciones y con la usuaria.
+   - Sin hallazgos de error en el esquemático. Mejora posible (no urgente): agregar texto de serigrafía "MPU VCC↑" junto a J2 en una futura revisión.
