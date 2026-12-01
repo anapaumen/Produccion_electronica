@@ -15,3 +15,11 @@ Registro de lo que la usuaria dijo y de lo que se hizo. Mantener en este formato
 
 ## Estado al cierre
 - KiCad del guante versionado en el repo, listo para trabajar. Sin cambios de diseño todavía.
+
+## Continuación (misma sesión)
+4. Usuaria: "se supone que ya estoy como colaborador, revisa otra vez" → era colaboradora; el 403 se resolvió, push OK tras hacer pull (el otro Claude había subido cambios a `CLAUDE.md`).
+5. Usuaria: "vale, revisa y arregla problemas de versiones, dale" → Claude revisó y corrigió:
+   - KiCad del proyecto es **versión 10.0** (instalado aquí: 10.0). Documentado en `kicad_guante/LEEME_KICAD.md`, junto con la librería de terceros `PCM_fab` que hay que instalar por PCM.
+   - `fp-lib-table`/`sym-lib-table` apuntaban a `C:/Users/jorge/...KiCad_Esp32.pretty` (inexistente y sin uso en el diseño): se vaciaron.
+   - Se dejaron de versionar `*.lck` y `*.kicad_prl` (`.gitignore`) y se fijó LF para archivos KiCad (`.gitattributes`).
+   - Regla: cerrar KiCad antes de pull/push; no editar el mismo `.kicad_pcb/.kicad_sch` a la vez en dos PCs (no se pueden fusionar).

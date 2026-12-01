@@ -89,6 +89,7 @@ CLAUDE.md                 ← este archivo (instrucciones + contexto estable)
 CONTEXTO_RAPIDO.md        ← punto de entrada para una sesión nueva en otra computadora (2026-12-01)
 ESTADO_ACTUAL.md          ← fase actual, pendientes e historial (se actualiza cada sesión)
 kicad_guante/                                  ← proyecto KiCad de la PCB del guante (Guante.kicad_pro; production/ = Gerbers/BOM/CPL; cargado 2026-12-01 sin .history)
+  LEEME_KICAD.md                                 ← requisitos: KiCad 10.0 + librería PCM_fab; cerrar KiCad antes de git; no editar el mismo archivo en 2 PCs a la vez
 firmware/                 ← copia de los sketches reales (2026-12-01); originales en Documents\Arduino\...
   mouseconadapparagarra/mouseconadapparagarra.ino   ← guante (emisor)
   pruebareceptora/pruebareceptora.ino               ← robot (receptor)
