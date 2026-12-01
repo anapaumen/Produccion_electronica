@@ -1,0 +1,305 @@
+# Estado actual del proyecto
+
+**Última actualización:** 2026-12-01
+
+## Fase actual
+
+Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, sección 13):
+
+| Fase | Estado |
+| --- | --- |
+| 1. Hardware y versiones | ✅ **Guante y robot:** placas llegadas y **completamente soldadas/armadas** (2026-11-20). Falta comprar solo C2 (guante, 100 nF 0805) y MT3608 |
+| 2. Dos placas por USB | ✅ Ambas cargan programa; MAC de la receptora conocida |
+| 3. MPU | **Botones del guante ya funcionan** (2026-11-20, pines corregidos). **El módulo MPU6050 de la placa armada se dañó** (SCL atorado en 0V) al manipular la placa para revisar los botones; descartado cableado/código/soldadura con escáner I2C, continuidad y voltaje DC. La usuaria compró un MPU6050 de reemplazo (2026-11-30); pendiente soldarlo y volver a probar |
+| 4. ESP-NOW sin motores | ✅ Enlace verificado con mensajes de texto (0 % pérdida). Falta implementar el paquete binario de la guía |
+| 5. Motor DC aislado | ⏭ Cuando esté la placa |
+| 6–12 | Pendientes |
+
+## Documentos vigentes (leer estos)
+
+| Qué | Archivo |
+| --- | --- |
+| **Robot:** conexiones finales (fuente de verdad) | `esquematico/CONEXIONES_VERSION_FINAL_2026-10-24.md` (la del 10-23 queda como historial) |
+| Robot: verificación del esquemático y pines de firmware | `docs/revision_pcb/VERIFICACION_ESQUEMATICO_FINAL_3_agentes.md` |
+| Robot: BOM, serigrafía, ajustes de uso | `docs/revision_pcb/REDISENO_MINIMO_auditoria_5_agentes.md` |
+| Robot: reglas de diseño JLC → Altium | `docs/REGLAS_DISENO_JLC_ALTIUM.md` |
+| Robot: checklist y diagrama de acomodo | `docs/CHECKLIST_LAYOUT_PCB.md`, `docs/DIAGRAMA_ACOMODO_PCB.jpg` |
+| **Guante:** conexiones | `esquematico/GUANTE_conexiones_2026-10-24.md` (**leer las notas del inicio y del final**: el cuerpo del md tiene errores; manda el esquemático de KiCad) |
+| Guante: revisión de 5 agentes | `docs/REVISION_PCB_GUANTE_5_agentes_2026-10-24.md` |
+| Guante: notas para el firmware | `docs/NOTAS_FIRMWARE_GUANTE.md` |
+
+## Pendientes inmediatos
+
+**Antes de pedir a JLC**
+- [x] Robot: punto de serigrafía de C1 junto al pad de GND resuelto (2026-10-31, confirmado por la usuaria).
+- [x] Robot: aplicar en el esquemático y el layout los cambios confirmados (P1/P2 pines 3-4, IO15/IO4, etiquetas de red). Tiene que haberse hecho: las placas ya llegaron fabricadas y armadas (2026-11-20), así que el pedido a JLC ya se hizo con estos cambios aplicados. (Corregido 2026-12-01: ya no puede seguir abierto.)
+- [x] Guante: DRC final con zonas rellenas: 0 errores, 0 avisos, 0 sin conectar (2026-11-02, captura).
+- [x] Robot: Gerbers, BOM y CPL. Igual que arriba: ya se pagó (2026-11-04), se aprobaron vistas previas (2026-11-10) y llegó fabricado (2026-11-20); no pudo faltar esto. (Corregido 2026-12-01.)
+- [x] Robot: BOM de JLC con las "Partes elegidas en el pedido de JLC" de más abajo. Mismo razonamiento: ya se pidió y llegó. (Corregido 2026-12-01.)
+- [x] Vista previa de ensamblado de JLC: franja de C1, C2 y C3 hacia GND; cátodo de D1 arriba, hacia 12V VM (no hacia J1). Revisado y aprobado 2026-11-04 (ver Historial). (Corregido 2026-12-01: seguía marcado como abierto por error.)
+- [x] Guante flexible: **no se reduce**; medida final **71.5 × 176.25 mm** (la usuaria agrandó la placa, confirmado 2026-10-31; con rieles de ensamblado: 81.5 × 186.25 mm). Decisión de la usuaria: al acortar no queda espacio entre los botones del dedo de en medio para que el dedo se doble.
+- [x] Guante flexible: refuerzo FR4 de **0.2 mm** (decisión de la usuaria).
+- [x] Guante flexible: Gerbers generados (2026-10-31, confirmado por la usuaria).
+- [x] Guante flexible: visor de JLC revisado (68 taladros, refuerzo, contorno) (2026-11-02).
+- [x] Guante y robot pagados (2026-11-04).
+- [x] (2026-11-10: vistas previas de guante y robot aprobadas, en fabricación) Guante flexible: revisar el archivo de producción (carpeta `ok`): refuerzo con 68 aberturas, incluidos SW2–SW4, ventanas de R1/C2/C1, contorno 71.5 × 176.25 mm.
+- [x] Guante: C1 470 µF (~Ø8) ya lo tienen (confirmado 2026-11-13).
+- [x] Robot: C1 470 µF Ø10×13.5mm ya lo tienen (confirmado 2026-11-13).
+- [ ] **Guante: comprar MT3608 (módulo convertidor boost, LiPo → 5.0V).** Único pendiente de compra junto con C2, confirmado 2026-11-20.
+- [ ] Guante: comprar C2 (100 nF 0805). Único pendiente de compra junto con el MT3608, confirmado 2026-11-20.
+- [x] Robot: bornera J1 (x2) — ya la encontraron (confirmado 2026-11-20); ya no está pendiente de compra.
+
+**Compras / posesión — confirmado por la usuaria (2026-11-16): ya tiene todo lo siguiente**
+- [x] Robot: J2 (header hembra 1×6, JGA+encoder).
+- [x] Robot: P1, P2 (headers macho 1×4, a los DRV8825).
+- [x] Robot: módulos DRV8825 ×2 (U1/U2) y módulo TB6612/ROB-14450 (U3).
+- [x] Guante: LiPo 1S (celda).
+- [x] Guante: J1 (conector pantalla), J2 (conector MPU), J3 (flex), J4 (batería/switch), J5/J6 (headers ESP32).
+- [x] Guante: SW1 (interruptor de encendido).
+- [x] Guante: pantalla ST7789 (7 pines, sin CS).
+- [x] Guante: sensor flex y MPU6050.
+- [x] Guante: SW5 (selector de modo).
+- [x] Ambos ESP32 (robot y guante).
+
+**Al armar**
+- [ ] **Cable del JGA (crítico):** armar la carcasa 1×6 por función con el multímetro: **VCC → J2 pin 5, GND → J2 pin 2**.
+- [ ] Probar el encoder a 3.3 V.
+- [ ] Pares de bobinas de cada 17HS4401 (pines 1-2 y 3-4 de P1/P2, ~1.5 Ω).
+- [x] Guante: con el multímetro en continuidad, GND contra los pines 6, 7, 8 y 9 de J5. No debe pitar sin presionar y sí presionando el botón. Hacerlo **antes** de poner la ESP32. (confirmado 2026-11-20: botones funcionan)
+- [ ] Guante: confirmar con el multímetro que la pata central de SW1 es la común.
+- [ ] Guante: ajustar el MT3608 a **5.0 V antes** de conectarlo a J4. Revisar la polaridad de J4.
+- [ ] **Guante: soldar el MPU6050 de reemplazo** (comprado 2026-11-20, el módulo anterior quedó dañado — SCL atorado en 0V) y volver a correr `i2c_scanner_guante.ino` para confirmar que aparece en 0x68/0x69 antes de probar el sketch principal.
+- [ ] Robot armado: revisar el RSSI con `pruebareceptora` (≈ −60/−70 dBm y 0 % de pérdida), porque la placa no tiene recorte de cobre bajo la antena.
+
+**Datos por confirmar**
+- [ ] Corriente del JGA trabado (a 12 V, fuente limitada, < 1 s).
+- [ ] Si el brazo (eje Y) cae desenergizado → ¿hace falta solución mecánica?
+- [ ] Guante: que la pantalla sea una ST7789 de 7 pines sin CS.
+
+**Firmware (después)**
+- [x] ~~Guante: corregir los pines de los botones~~ Corregido y confirmado funcionando el 2026-11-20.
+- [ ] Guante: lectura del flex, pantalla. Ver `docs/NOTAS_FIRMWARE_GUANTE.md`.
+- [ ] Robot: pines de la garra `G_AIN1 15`, `G_PWM 4`. El sentido de los motores puede quedar invertido por el cambio de P1/P2: corregir DIR en firmware.
+- [ ] Sketch de prueba del motorreductor (abrir / cerrar / detener, PWM ≤ 60 %, tiempo máximo).
+- [ ] Sketch de prueba de cada motor paso a paso (jog, comando "fijar cero", límites por software).
+- [ ] Selector de modo MOUSE/ROBOT: SW5 (IO26) es candidato.
+
+## Decisiones vigentes: PCB del robot (Altium)
+
+| Tema | Decisión | Fecha |
+| --- | --- | --- |
+| Motores | U1/P1 = motor Z (base): STEP IO26, DIR IO25, EN IO33. U2/P2 = motor Y (brazo): STEP IO32, DIR IO27 | 2026-10-23 |
+| P1/P2 | Pin 3 = A1 (Puerto1), pin 4 = A2 (Puerto2), para evitar un cruce de pistas | 2026-10-24 |
+| Garra | AIN1 = **IO15**, AIN2 = IO2, PWMA = **IO4** (intercambiados para el ruteo; arranca en freno) | 2026-10-24 |
+| Drivers | DRV8825 para Z e Y. ROB-14450 (TB6612) para la garra | 2026-10-22 |
+| Despertar drivers | RST + SLP de U1/U2 → 3.3V | 2026-10-23 |
+| EN motor Z | IO33 con R2 10 kΩ a 3.3V → arranca apagado hasta que el firmware lo arme | 2026-10-23 |
+| EN motor Y | Sin conectar → siempre habilitado, sostiene el brazo | 2026-10-23 |
+| Micropasos | M2 a 3.3V, M0/M1 sin conectar → 1/16 de paso, 3200 pasos/vuelta | 2026-10-23 |
+| Alimentación de la ESP32 | Por USB desde la laptop. Sin regulador | 2026-10-23 |
+| Orden de encendido | Encender: USB → 12 V. Apagar: 12 V primero, USB después | 2026-10-23 |
+| Fusible / finales de carrera | No se ponen. Fuente con límite de corriente; cero por comando | 2026-10-23 |
+| Encoder del JGA | IO34/IO35 con R3/R4 10 kΩ a 3.3V; alimentado a 3.3V desde J2 | 2026-10-23 |
+| J2 | Header hembra 1×6: 1 M2, 2 GND, 3 B (IO35), 4 A (IO34), 5 3.3V, 6 M1 | 2026-10-23 |
+| Desacoplo (designadores del Altium) | U1: C2 100 µF + C4 100 nF. U2: C3 100 µF + C5 100 nF. C1 470 µF a la entrada | 2026-10-24 |
+| Anchos de pista | 12 V/GND 2 mm (clase Potencia), motores 1 mm (clase Motor), 3.3V 0.5, señales 0.3 | 2026-10-24 |
+| Antena | USB al borde. **Sin recorte de cobre** (decisión de la usuaria). Verificar el RSSI al armar | 2026-10-24 |
+| Agujeros de montaje | No se ponen | 2026-10-24 |
+| Serigrafía | J1 y J2 con nombres; P1/P2 sin etiqueta | 2026-10-24 |
+| Partes de JLC | En Altium se quedan los componentes del Vault; los códigos LCSC se asignan al subir el BOM | 2026-10-24 |
+
+**Partes elegidas en el pedido de JLC (2026-10-25, robot, PCBA Economic, 2 placas):**
+- C1 = C2162891 (Nichicon UCL1V471MNL1GS, el original, Ø10 × 13.5).
+- C2/C3 = C3646856 (JARSON XT1V101M0810, 100 µF 35 V Ø8).
+- C4/C5 = **C28233** (Basic, 100 nF 0805 100 V). Reemplaza a C77082 para bajar el cargo Extended.
+- D1 = C552915 (Nexperia PMEG4050ETP, SOD-128 40 V 5 A; la huella de D1 es SOD-128).
+- R1–R4 = C17414.
+- Sin colocar: J1, J2, P1, P2, U0–U3.
+
+**Componentes (catálogo JLC, referencia anterior):**
+- C1 470 µF 35 V = C305383 (VT1V471M-CRG10, Ø10).
+- C2/C3 100 µF = **C569485** (SUNCON 50CE100LX+P, 50 V, Ø8 × 10.2; alternativa C3646856).
+- C4/C5 100 nF 0805 = C49678 (YAGEO CC0805KRX7R9BB104).
+- R1–R4 10 kΩ 0805 = C17414.
+- D1 SS54.
+- Módulos, J1, J2, P1, P2 y headers hembra se sueldan a mano.
+
+## Decisiones vigentes: PCB del guante (KiCad)
+
+| Tema | Decisión | Fecha |
+| --- | --- | --- |
+| ESP32 | DOIT ESP32 DevKit V1 de 30 pines en J5/J6 (orientación confirmada contra la placa física) | 2026-10-24 |
+| Pines | FLEX IO34; botones IZQ IO32, DER IO33, RUEDA IO25; SW5 IO26; pantalla SCK 18, SDA 5, RES 17, DC 16; MPU SDA 21, SCL 22 | 2026-10-24 |
+| Sensor flex | J3: 3.3V → flex → FLEX; R1 **47 kΩ** de FLEX a GND; C2 **100 nF 0805** de FLEX a GND. Revisado por 3 agentes: funciona | 2026-10-24 |
+| Alimentación | **LiPo 1S → TP4056 con protección → MT3608 a 5.0 V → J4 (1 = +, 2 = GND) → SW1 → VIN**. Los módulos van por fuera; la placa no cambia | 2026-10-24 |
+| SW1 | Huella con pads en orden 3–1–2: **pin 1 (centro, común) → VIN**, pin 3 → J4 pin 1, pin 2 sin conectar | 2026-10-24 |
+| Botones | La huella corresponde a los botones que tiene la usuaria | 2026-10-24 |
+| Pistas | 0.4 mm en todo el guante (aguanta ~1 A; consumo pico ~0.5 A) | 2026-10-24 |
+| Antena | Sin recorte de cobre (decisión de la usuaria) | 2026-10-24 |
+| Fabricación | JLCPCB, componentes soldados a mano | 2026-10-24 |
+| **Placa flexible (opción B)** | La usuaria elige hacer el guante **flexible (FPC) con refuerzos FR4**: palma rígida, dedos flexibles. JLC no hace rigid-flex. Plan: copia del proyecto; refuerzo FR4 (ahora 0.2 mm) en **TOP** (lado de componentes, porque son THT) dibujado en User.1, con ventanas para R1, C2 y C1; un refuerzo por botón; relleno GND cuadriculado; sin vías en las zonas de doblez; teardrops; esquinas redondeadas. Pedido: 2 capas de 0.12 mm, cobre 1/2 oz, PI sin adhesivo si se ofrece, coverlay amarillo, ENIG | 2026-10-25 |
+
+**Pedido del guante flexible (2026-10-25, opciones reales de la página de JLC Flex):**
+- **Refuerzos ya dibujados en User.1:** polígono de la palma que cubre todas las piezas THT, con ventanas solo para R1, C2 y C1 (C1 a más de 1 mm de J6); borde superior unos 2 mm bajo la base de los dedos; un rectángulo por botón (SW2, SW3, SW4), libre entre ellos. Van en TOP y se suelda por abajo.
+- **Cobre y contorno ya hechos:** relleno GND cuadriculado, teardrops, Fillet de 1 mm en las esquinas internas, sin vías en los dedos.
+- **Página de JLC:** substrate 25 µm, 2 capas, 71.5 × 176.25 mm (81.5 × 186.25 con rieles), Qty 5, coverlay amarillo, Electro-deposited, ENIG 1U", cobre 0.5 oz, coverlay PI 12.5/AD 15, EDA Other, Stiffener FR4, Lift tab No, EMI Without, Laser, Confirm Production file **Yes**, Remove Mark, Flying probe, Silkscreen on stiffener No.
+- **Grosor FR4: 0.2 mm** (decisión de la usuaria). Claude había recomendado 0.4–0.6 mm porque 0.2 mm deja la palma menos rígida; al armar, no doblarla con las piezas soldadas.
+- **Remark anterior (no cabe, límite de 200 caracteres):** "FR4 stiffener 0.2 mm on TOP side (component side). Stiffener layer: Gerber file fr4t_0.2. The 68 openings drawn in this layer for through-hole parts are intentional and align with the PTH holes. Windows in the stiffener for SMD parts R1, C2, C1. Please contact me before production if anything needs to change."
+- **Remark vigente (2026-11-02, 168 caracteres):** "FR4 stiffener TOP: Gerber fr4t_0.2. Its 68 round openings align with PTH holes, intentional. Windows for SMD R1, C2, C1. Contact me before production if changes needed."
+- **2026-11-02:** agujeros dibujados en User.1; revisada una captura parcial en KiCad, lo visible se ve correcto. Después, en capturas del visor de JLC con zoom, se comprobó que el ZIP trae las aberturas en J5, J6 y SW2–SW4, y los taladros suman 68 (3 + 49 + 16). La usuaria confirma que puso el Remark y que las opciones del pedido coinciden. Sigue revisar el archivo de producción antes de aprobarlo.
+- **2026-11-02, revisión con 5 agentes (solo capturas y documentos; los Gerbers no están en esta laptop):** los 5 dan "lista con reservas", sin defecto demostrado. Se retira el "listo para pagar" hasta comprobar: diámetro real de las aberturas (en capturas parecen ~2.1/2.45/2.8–3.0 mm, no 1.1/1.3/1.6; puede ser efecto visual), ventana de C1 (toca o corta el pad 1, ampliar ~1 mm), DRC con zonas rellenas, nombre y fecha de `fr4t_0.2` en el ZIP, ancho real entre filas del DevKit y medidas de botones, pines del módulo de pantalla. Al armar: Kapton en esquinas de los dedos y bordes del refuerzo, sin doblar a 2–3 mm de esos bordes; identificar polaridades con multímetro, porque la serigrafía puede quedar cubierta.
+- **2026-11-02, causa de las aberturas grandes:** la usuaria capturó 1.1/1.3/1.6 como radio, no como diámetro (diámetros reales 2.2/2.6/3.2 mm; en J1–J6 se juntan, paso 2.54). Hay que rehacerlas con radio 0.55/0.65/0.80 mm, volver a generar el ZIP y subirlo. La usuaria indica que lo demás de la revisión está bien.
+- **2026-11-02, segunda revisión con 5 agentes (captura de KiCad de las 20:40):** las aberturas ya miden ~1.0/1.23/1.5 mm, con ~1.3 mm de FR4 entre pines. Las ventanas de R1, C2 y C1 tienen 0.35–0.54 mm de holgura, sin pads tapados; C1 ganó ~0.9 mm. Veredicto: **aún no pagar**, por falta de evidencia, no por defectos. Faltan: la barra de estado de KiCad (Pads 74, Vías 0, Segmentos 68, Redes 35, Sin enrutar 0), el DRC con zonas rellenas, el ZIP nuevo con Re-Upload, el visor con zoom (J1–J6, dedos y C1 completa) y revisar las opciones del pedido después del Re-Upload. La huella de C1 parece de Ø8 (pads a ~7.4 mm, courtyard ~9 mm). Como es sin ensamblado, comprar un C1 de 470 µF que coincida con esa huella, no el de Ø10 de la línea 99.
+- **2026-11-02, 20:48:** la barra de estado de KiCad coincide (Pads 74, Vías 0, Segmentos 68, Redes 35, Sin enrutar 0), así que no se tocó el cobre. El visor muestra el ZIP nuevo (ya no salen los anillos grandes). La usuaria confirma que el DRC, el chequeo del refuerzo en el visor y las opciones del pedido coinciden, aunque eso no tiene captura. **Guante listo para pagar.** Sigue revisar el archivo de producción el mismo día en que llegue y comprar un C1 que coincida con la huella (~Ø8).
+- **2026-11-02, tercera revisión con 5 agentes:** veredicto **pagar**: 2 sin reservas y 3 con reservas, ninguno con bloqueantes. Reservas: no hay captura de User.1 en los dedos (SW3/SW4) después de la corrección; guardar KiCad, cuyo título tenía "*"; al llegar el archivo de producción, descargar la carpeta `ok` y comprobar la capa fr4t_0.2, las 68 aberturas, las ventanas, los 68 PTH, el contorno de 71.5 × 176.25 mm y que el cobre no cambió. Revisar también el resumen del pedido después de pagar (0.12 mm, 0.5 oz, FR4 0.2, sin ensamblado, Remark), porque esas opciones no aparecen en el archivo de producción.
+- **2026-11-02, 20:53, capturas finales:** DRC con zonas rellenas: 0 errores, 0 avisos, 0 sin conectar. Visor con el refuerzo: aberturas en todos los pines de la palma y ventanas de R1, C2 y C1 abiertas. Pedido verificado: 0.12 mm, 0.5 oz, ENIG 1U", PI 12.5/AD 15, FR4 0.2, Lift Tab No, Confirm Production file Yes, Silkscreen on Stiffener No, Remark de 168/200 caracteres. Copper Type queda en Electro-deposited porque Rolled Annealed no está disponible con esta configuración. Sin captura: capas, cantidad, medidas y PCB Assembly.
+- **2026-11-02, cuarta revisión con 5 agentes:** veredicto **pagar**: 2 sin reservas y 3 con reservas, ninguno con bloqueantes. Corrección: en la captura 20.52.56 lo negro es la forma de los pads (quedaron capas encendidas), así que esa vista no comprueba las aberturas. Estas quedan comprobadas solo en KiCad (20.40.01); en el archivo de producción hay que comprobarlas, junto con SW3/SW4. Antes de pagar: revisar en la página Flex, 2 capas, Qty 5, 71.5 × 176.25 mm y PCB Assembly apagado, y guardar KiCad. Opcional: ver cuáles son las 5 pruebas ignoradas del DRC.
+- **Tamaño:** se queda en 71.5 × 176.25 mm. **Ideas descartadas para reducir:** dedos de 5–6 cm con botones a media altura; subir la ESP32 hacia la fila J1/J2/J3/SW5 (palma de ~90 a ~70 mm); girar J2 a vertical (ancho de 80 a ~65 mm). Alternativa barata: opción C, palma rígida + botones con cables, ~$5.
+
+**Ensamblado del guante flexible (2026-10-31):** la usuaria **mantiene el ensamblado de JLC** para que suelden algunas piezas. Economic aparece bloqueado: solo Standard. Falta definir qué piezas, y subir BOM y CPL. Por confirmar con JLC: si pueden imprimir pasta y colocar R1, C2 y C1 dentro de las ventanas del refuerzo de TOP. Stiffener = FR4 con EDA Other sí se fabrica, con revisión manual.
+
+**Revisión del pedido flexible por 3 agentes (2026-10-31):** no pagar todavía. Falta: origen del tono naranja en el visor; User.1 dentro del ZIP como `fr4t_0.2.gbr`; **conservar** el mapa de taladros (la propuesta de quitarlo era incorrecta) y comprobar los 68 taladros; respuesta escrita de JLC sobre orden de refuerzo y ensamblado, SMD en ventanas, taladros en el FR4 sólido y marcas tapadas; 0.12 mm con 0.5 oz; Confirm Production file = Yes; DRC con zonas rellenas; piezas a ensamblar, BOM y CPL. El Remark de esta revisión ya fue reemplazado por el "Remark vigente" de arriba.
+
+**Refuerzo en KiCad (revisado 2026-10-31):** R1, C2 y C1 ya tienen ventana (C1 corregida el mismo día y abierta hacia el borde del refuerzo). User.1 es sólido en los pines THT: los cuadros negros del visor no eran aberturas del refuerzo, así que hay que confirmar con JLC si taladran los 68 PTH desde el archivo de taladros o si hay que dibujar los agujeros.
+
+**Alternativa sin esperar a JLC (4 agentes, 2026-10-31):** los 4 descartan pedir con el refuerzo sólido. Plan: restar 68 agujeros de User.1 (taladro + 0.3 mm; holgura de un fabricante, no regla de JLC), Confirm Production file = Yes y Remark actualizado. Falta decisión de la usuaria: con ensamblado (opción B, cargos de flex desde ~$87.61 según la tarifa publicada, antes de piezas y juntas y sin cupón; ampliar ventanas) o sin él (opción C, soldar R1, C2 y C1 a mano). Espera sugerida a soporte: hasta el 2026-11-01 22:00, Puebla. Robot: se sugiere pagarlo por separado, sin esperar al guante.
+
+**Respuesta de soporte de JLC (recibida por la usuaria, registrada 2026-11-02):** con EDA Other el sistema puede no reconocer `fr4t_0.2`: indicar archivo y requisitos en el Remark. **No asumir que el archivo de taladros se aplica al refuerzo.** No confirman el orden de pegado ni el ensamblado en ventanas; la revisión completa es **después de pagar**, sin garantía de aprobación, y los ingenieros contactan si hace falta cambiar algo. Silkscreen on Stiffener = No: la serigrafía bajo el refuerzo puede quedar cubierta. **Consecuencia:** dibujar los 68 agujeros deja de ser opcional. Sigue pendiente la decisión con o sin ensamblado.
+
+**Decisión final del guante (2026-11-02):** **sin ensamblado de JLC** (decisión de la usuaria; reemplaza a "mantiene el ensamblado" del 2026-10-31). PCB Assembly apagado, medidas 71.5 × 176.25 mm, sin BOM ni CPL. R1, C2 y C1 se sueldan a mano; las ventanas se conservan. Falta: restar los 68 agujeros de User.1, regenerar, revisar el visor y pagar.
+
+**Uso:** SW1 en apagado al conectar la ESP32 por USB a la computadora. SW1 no desconecta el TP4056 ni el MT3608 de la LiPo, así que hay que desconectar la batería si se va a guardar.
+
+## Comportamiento de la placa del robot (para el firmware)
+
+- Pines: `Z_STEP 26`, `Z_DIR 25`, `Z_EN 33` (activo en bajo), `Y_STEP 32`, `Y_DIR 27`, `G_AIN1 15`, `G_AIN2 2`, `G_PWM 4`, `ENC_A 34`, `ENC_B 35`.
+- Z arranca deshabilitado; Y siempre energizado (sostiene mientras haya 12 V y USB).
+- 1/16 de paso: 3200 pasos/vuelta; AccelStepper con `setMinPulseWidth(3)` y rampas.
+- La garra arranca en STOP y STBY está fijo en alto. Se detiene con AIN1 = AIN2 = LOW. PWM ≤ 60 % al cerrar, con tiempo máximo.
+- Sobrecorriente en un DRV8825 → queda bloqueado hasta quitar los 12 V; en Y suelta el brazo.
+- Arduino-ESP32 3.x:
+  - EN sin glitch: `pinMode(INPUT)` → `digitalWrite(HIGH)` → `pinMode(OUTPUT)`;
+  - AIN en bajo antes de `ledcAttach`;
+  - watchdog;
+  - nunca armar automáticamente;
+  - tras un reset la posición es desconocida → comando de cero.
+
+## Estado del guante (histórico: prototipo fresado, ya superado por la PCB armada — ver Historial 2026-11-20 para el estado vigente)
+
+- Fallas (2026-10-22): el GPIO 25 lee presionado siempre y el MPU6050 da lecturas en cero o congeladas. En la PCB, el GPIO 25 es SW4 (RUEDA). La causa más probable es un corto o puente de soldadura. La placa de JLC con máscara lo debería evitar; hacer la prueba de continuidad al armar.
+- ~~El sketch tiene los botones en 25/32/33; según la PCB deben ser IZQ 32, DER 33, RUEDA 25.~~ **Corregido y confirmado funcionando el 2026-11-20** en la PCB armada.
+- **Sketch actual (verificado contra el código el 2026-12-01): `ENVIAR_CLICS = true`** (ya no es `false`; el dato anterior estaba desactualizado). Los clics del mouse están habilitados, no solo el movimiento del cursor. Pendiente: confirmar si sigue el problema de que el cursor se movía más lento al agregar ESP-NOW.
+
+## Historial
+
+### 2026-12-01
+- Se migra el proyecto a un repo de GitHub (`anapaumen/Produccion_electronica`, público) para seguirlo desde otra computadora. 5 agentes en paralelo auditaron y documentaron el proyecto completo: se crearon `docs/CONTEXTO_ROBOT.md`, `docs/CONTEXTO_GUANTE.md`, `docs/CONTEXTO_FIRMWARE.md`, `docs/CONTEXTO_PENDIENTES.md` y `CONTEXTO_RAPIDO.md` (punto de entrada para una sesión nueva).
+- La auditoría encontró y se corrigieron 3 inconsistencias reales en este archivo:
+  1. `ENVIAR_CLICS` decía `false`; el código real tiene `true` (clics del mouse ya habilitados, no solo el cursor).
+  2. El pendiente de firmware "corregir pines de botones" seguía abierto aunque ya se resolvió el 2026-11-20.
+  3. Tres ítems de "Antes de pedir a JLC" (aplicar cambios de esquemático/layout, Gerbers/BOM/CPL, vista previa de ensamblado) seguían marcados como abiertos aunque las placas ya llegaron fabricadas y armadas — no podían seguir pendientes.
+- Hallazgo menor sin corregir (solo informativo): `docs/revision_pcb/VERIFICACION_ESQUEMATICO_FINAL_3_agentes.md` (2026-10-23) trae un snippet de firmware con los pines de la garra viejos (`AIN1=4, PWM=15`), de antes del intercambio IO15/IO4 del 2026-10-24. No es la fuente de verdad, no se tocó.
+- `CLAUDE.md` se actualiza con el flujo de sincronización del repo (pull antes de empezar, commit + push al terminar cada sesión con avances), para que ambas computadoras/sesiones de Claude vean siempre el mismo estado.
+
+### 2026-11-30
+- La usuaria compró el módulo MPU6050 de reemplazo (ver entrada 2026-11-20, diagnóstico del módulo dañado). Pendiente: soldarlo a la placa del guante y volver a correr el escáner I2C / el sketch principal para confirmar que ya se detecta.
+
+### 2026-11-20 (noche, placa del guante ya armada)
+- Primera conexión de la placa armada: el MPU funcionaba pero los botones no.
+- Se subió el código con los pines de botones corregidos (IZQ 32, DER 33, RUEDA 25) → **botones quedaron funcionando**, pero a partir de ahí **el MPU dejó de responder** (no se tocó nada físico entre un cambio y otro, solo se subió código).
+- Diagnóstico paso a paso: `i2c_scanner_guante.ino` → "Nada respondió en el bus I2C"; continuidad SDA→GPIO21 y SCL→GPIO22 bien; sin cortos entre pines del MPU (SDA-SCL, SDA-GND, SDA-VCC, SCL-GND, SCL-VCC); apagado completo 10 s no lo arregló (descarta bus trabado por software); voltaje DC en reposo: **SCL atorado cerca de 0 V** (debería estar cerca de 3.3 V).
+- **Conclusión: el módulo MPU6050 de la placa armada está dañado** (hipótesis: estática o microestrés al manipular la placa cerca de las soldaduras mientras se revisaban los botones), no es cableado, código ni soldadura hacia la ESP32. Se necesita reemplazarlo. Mismo patrón que ya había pasado con el prototipo fresado anterior (lecturas en cero/congeladas).
+- Esta entrada quedó pendiente de registrar porque la sesión se cortó antes de guardarla; se agrega ahora (2026-11-30) junto con la compra del reemplazo.
+
+### 2026-11-20 (tarde, llegada de las placas)
+- **Llegaron ambas placas (guante y robot) y ya están completamente soldadas/armadas.** Fase 1 (Hardware y versiones) se marca completa.
+- La usuaria encontró la bornera J1 del robot (x2, 2 pines) que faltaba comprar: ya no está pendiente.
+- **Único pendiente de compra que queda en todo el proyecto: C2 del guante (100 nF 0805) y MT3608 (boost LiPo → 5.0V).**
+- Siguiente: con las placas armadas, retomar la Fase 3 (MPU) y las pruebas físicas de la lista "Al armar" (cable del JGA por función, encoder a 3.3V, bobinas de los 17HS4401, continuidad de botones del guante, RSSI de la receptora). El ajuste del MT3608 a 5.0V queda pendiente hasta comprarlo.
+
+### 2026-11-16
+- Auditoría de compras con 3 agentes independientes (uno de ellos "abogado del diablo", exigiendo declaración explícita y reciente antes de marcar "ya tiene"; otro enfocado en conectores/mecánica). Metodología: para cada componente, usar la entrada MÁS RECIENTE del historial que lo mencione.
+- Los tres coinciden en:
+  - **JLC coloca (no es compra de la usuaria):** D1, R1–R4, C4, C5 del robot (parte del PCBA pagado; confirmado 2026-11-10).
+  - **YA TIENE (confirmado):** robot C1 (470 µF Ø10×13.5) y C2/C3 (100 µF Ø8); guante C1 (470 µF ~Ø8), R1 (47 kΩ) y TP4056; botones SW2/SW3/SW4 del guante.
+  - **FALTA COMPRAR (confirmado):** robot J1 (bornera 2 pines, x2); guante C2 (100 nF 0805) y MT3608 (boost 5V).
+  - **SIN CONFIRMAR (nunca se declaró ni "ya tiene" ni "falta comprar"):** robot J2 (header 1×6 JGA+encoder), P1/P2 (headers motores), módulos DRV8825 ×2 y TB6612/ROB-14450; guante LiPo 1S, conectores J1–J6, SW1 (interruptor), pantalla ST7789.
+- Zona gris (2 de 3 agentes dicen "ya tiene" por inferencia funcional, 1 lo deja "sin confirmar" por criterio estricto de solo aceptar declaración literal):
+  - Ambos ESP32 (robot y guante): cargaron programa y corrieron la prueba ESP-NOW, pero nunca hay una frase explícita de posesión como la del TP4056.
+  - Sensor flex y MPU6050: vienen del prototipo fresado anterior (se probaron ahí, incluso con fallas), pero ningún agente encontró una declaración explícita de compra.
+  - SW5 (selector de modo): mismo tipo de pieza que SW2–SW4 (confirmados como "la usuaria tiene los correctos"), pero nunca se nombró por designador en esa confirmación.
+- Se agregó el checklist "Compras / posesión sin confirmar" en Pendientes inmediatos con los ítems sin trazabilidad explícita, para no perderlos.
+- **La usuaria confirma (2026-11-16) que ya tiene todos los ítems de esa lista:** robot J2, P1/P2, módulos DRV8825 ×2 y TB6612/ROB-14450; guante LiPo 1S, conectores J1–J6, SW1, SW5, pantalla ST7789, sensor flex, MPU6050; y ambos ESP32. Único pendiente de compra que queda vigente en todo el proyecto: robot J1 (bornera, x2), guante C2 (100 nF 0805) y MT3608.
+
+### 2026-11-14
+- La usuaria nota que falta el MT3608 (convertidor boost del guante) en la lista de compras. Se agrega a pendientes: no estaba confirmado como comprado ni como ya existente en almacén.
+
+### 2026-11-13
+- La usuaria va a comprar componentes. Se revisó qué falta comprar según la lista del 2026-11-10 y se le dio una guía de compra (bornera J1 del robot y C2 del guante).
+- Se confirma que ya tienen **ambos** C1: el del guante (470 µF, ~Ø8) y el del robot (470 µF, Ø10×13.5mm, Nichicon UCL1V471MNL1GS, ref. JLC C2162891). No hace falta comprar ninguno.
+
+### 2026-11-04
+- Sesión retomada. Sin avances técnicos nuevos registrados. Sketches sin cambios desde 2026-10-22. Nueva captura `Downloads\WhatsApp Image 2026-11-04 at 21.18.52.jpeg`: render de JLC de la placa flex con refuerzo en la palma y los 3 rectángulos de botón, con agujeros pequeños visibles en los pines. No dice en qué etapa está el pedido. **La usuaria confirma que ya pagó las dos placas (guante y robot).** JLC mandó el archivo de producción del guante para aprobarlo; la usuaria va a enviar la imagen para revisarla antes de aprobar.
+- **Revisión de las imágenes para aprobar (2026-11-04):** robot (`Downloads\s.jpeg`): C4, C5, R2 y D1 dibujados con cuerpo; C1, C2 y C3 solo muestran los pads, sin cuerpo ni franja, así que no se puede ver su polaridad. D1 tiene el punto de serigrafía arriba (lado de 12V VM), pero la franja no se distingue a esa resolución. No se ven R1, R3 ni R4. No aprobar hasta ver de cerca D1, los electrolíticos y R1/R3/R4. Guante (render 21.18.52): refuerzo en la palma y los 3 botones, agujeros en todos los pines y ventanas de R1/C2/C1 abiertas; coincide con lo esperado a baja resolución. Los 2 pines de arriba del dedo medio se ven distintos (puntos negros en vez de anillos): revisar de cerca.
+- **2026-11-04, 22:05:** con el zoom del dedo medio se ve el agujero circular en los 4 pines; el tono más oscuro del par de arriba es del render. **Guante: se puede aprobar.** La usuaria dice que **C1, C2 y C3 del robot los soldarán ellos** (no JLC): la franja va hacia GND. R1, R3 y R4 sí están en la vista previa. Robot: solo falta ver de cerca la franja de D1 (debe ir arriba, junto al punto de serigrafía, hacia 12V VM) antes de aprobar.
+- **2026-11-04, 22:15:** zoom de D1: la franja está arriba, junto al punto de serigrafía; JLC marca "−" arriba (cátodo, hacia 12V VM) y "+" abajo (ánodo, pista desde el 12V de J1). **Robot: se puede aprobar.** Revisión con 3 agentes: robot APROBAR, guante APROBAR, abogado del diablo APROBAR CON RESERVAS (sin bloqueantes). Hallazgo: en la vista previa del robot sigue el punto de serigrafía junto al pad derecho de C1 (el de GND), que se había dado por borrado el 2026-10-31; puede ser un Gerber anterior. Solo afecta a la serigrafía. Al soldar C1, el + va del lado del chaflán (izquierdo, 12V VM) y la franja hacia el pad del punto (GND); confirmar con multímetro. Siguiente: esperar las placas; al armar, seguir la lista "Al armar" de este archivo.
+
+### 2026-10-24 / 25
+**Robot (Altium)**
+- Se crean las reglas de diseño JLC → Altium (`docs/REGLAS_DISENO_JLC_ALTIUM.md`) y se guía la configuración de Net Classes, anchos, separaciones, vías y Polygon Connect.
+- Layout hecho por la usuaria. Errores de DRC resueltos:
+  - Clearance de EN_U1: se re-ruteó la pista de potencia.
+  - Silk To Solder Mask: regla en 0.15 mm.
+- **DRC sin errores.** Anchos verificados (12 V 2 mm, motor 1 mm), unas 9 vías GND y sin conexiones sin rutear.
+- La usuaria **confirma** los cambios de P1/P2 (pines 3-4), IO15/IO4 y las etiquetas de red → `CONEXIONES_VERSION_FINAL_2026-10-24.md`.
+- Capacitores:
+  - C2 del Altium era Nichicon (no está en JLC) con huella de 8 mm → se conserva la huella y se pide C569485.
+  - C1 (huella de 10 mm) y C4/C5 (0805) sirven tal cual.
+- Decisiones: sin recorte de antena, sin agujeros M3, serigrafía solo en J1/J2.
+
+**Guante (KiCad)**
+- La usuaria entregó el md de conexiones y el esquemático.
+  - El md decía que R1 iba a 3.3V. **Era un error del md:** el esquemático siempre tuvo R1 a GND. Claude lo dio por cierto sin ver el esquemático; desde entonces se revisa contra las capturas.
+  - **Error real corregido:** J4 no tenía GND → J4 pin 2 a GND, J4 pin 1 a SW1 pin 3.
+- Sensor flex revisado por 3 agentes: funciona. R1 = 47 kΩ y C2 = 100 nF (huella 0805) agregados.
+- Batería: se evaluaron LiPo directa (no alcanza), pila de 9 V y LiPo recargable de 9 V. **Decisión final: LiPo 1S + TP4056 (el que ya tiene) + MT3608 a 5 V.** El LM2596 se descartó porque es reductor.
+- **Revisión de la PCB por 5 agentes** (`docs/REVISION_PCB_GUANTE_5_agentes_2026-10-24.md`):
+  - Pines de la ESP32 ✅ y alimentación ✅.
+  - Obligatorios: SW1, huella de botones y huella de C2.
+  - **Resultado:**
+    - botones → la usuaria tiene los correctos;
+    - C2 → ya tenía la huella 0805;
+    - **SW1 → error real, corregido**: el pin 1 de la huella está al centro, así que VIN pasó al pin 1.
+- Pistas de 0.4 mm en todo el guante: correcto.
+
+### 2026-10-23
+- **Rediseño mínimo desde la v1** a pedido de la usuaria (proyecto escolar, simple): cuestionario de 15 preguntas y propuesta de 7 cambios.
+- **Auditoría de 5 agentes** (simplicidad, eléctrico, ESP32, fabricación JLC, uso real): se confirman los 7 cambios. Corrigieron partes que no están en JLC (C1, C2/C4) y el conector JST PH.
+- Decisiones de la usuaria:
+  - ESP32 por USB, sin fusible y sin finales de carrera (reconfirmado).
+  - EN de Z a IO33; EN de Y sin conectar; STEP de Y a IO32; 1/16 de paso.
+  - P3 renombrado a J2, como header hembra con orden propio.
+  - C3/C5 sí, C6 no.
+  - R2 con pines invertidos (sin efecto); pull-ups del encoder renumerados a R3/R4.
+- **La usuaria confirma que su esquemático en Altium coincide** con `CONEXIONES_VERSION_FINAL_2026-10-23.md`.
+- **Verificación por 3 agentes** (pinouts, funcionamiento, abogado del diablo): el esquemático va a funcionar, sin correcciones obligatorias. Condición crítica: armar el cable de J2 por función.
+- Se crearon el checklist de layout y el diagrama de acomodo.
+
+### 2026-10-22
+- **Revisión de la PCB por 3 equipos de agentes** (`docs/revision_pcb/`). Hallazgo principal: RST+SLP de los DRV8825 sin voltaje → drivers dormidos. El análisis previo de Claude estaba equivocado (el pull-up en SLP es del A4988, no del DRV8825).
+- Esquemático actualizado por la usuaria hasta v5; v1 archivada.
+- **Sketch del guante** (`mouseconadapparagarra.ino`):
+  - botones presionar/soltar, heartbeat de 100 ms y corrección de deriva;
+  - diagnóstico por serie;
+  - ESP-NOW con secuencia y callback;
+  - reintento del MPU cada 2 s.
+- **Sketch de la receptora** (`pruebareceptora.ino`): RSSI, pérdida por secuencia, resumen cada segundo.
+- **Prueba ESP-NOW:** ~200 ms, en orden, 0 % de pérdida, RSSI −59 a −69 dBm.
+- Decisiones de hardware: DRV8825 para los paso a paso; TB6612 para el motorreductor.
+- Se creó esta carpeta de documentación.
+
+### 2026-11-10
+- La usuaria confirma que aprobaron las vistas previas de las dos placas y ya están en fabricación. Se le dio la lista completa de componentes con quién suelda cada uno: JLC solo coloca en el robot D1, R1–R4, C4 y C5; todo lo demás (C1–C3 del robot, módulos, conectores y todo el guante) es a mano.
+- Compras pendientes según la usuaria: robot C2/C3 (100 µF ≥35 V Ø8, x4) y bornera J1 (x2); guante R1 47 kΩ 0805 y C2 100 nF 0805. C1 ya lo tienen (falta confirmar si es el del robot, el del guante o ambos).
+- Actualización: C2/C3 del robot y R1 del guante los sacan del almacén. Solo comprar: bornera J1 del robot (x2, 2 pines, paso a confirmar en Altium ~5.08 mm) y C2 del guante (100 nF 0805).
+- Bornera J1: la usuaria midió el paso en Altium = 5.08 mm (confirmado). Pines totales: robot 92 hembra + 8 macho por placa (184 + 16 para 2 placas); guante 49 pines por placa (J5/J6 30 hembra + J1 7, J2 8, J3 2, J4 2), coincide con 74 pads − 6 SMD − 3 SW1 − 16 botones.
