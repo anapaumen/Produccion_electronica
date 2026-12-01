@@ -21,8 +21,8 @@ Guante con ESP32 que funciona como **Air Mouse BLE** (mueve el cursor con un gir
 - `docs/CONTEXTO_FIRMWARE.md` — estado del firmware de ambos sketches, pines corregidos, pendientes de código.
 - `docs/CONTEXTO_PENDIENTES.md` — checklist único y vigente de qué falta comprar/armar/probar ahora mismo.
 
-## Dónde nos quedamos (2026-11-30)
+## Dónde nos quedamos (2026-12-01, sesión en la PC de la usuaria)
 
-El 2026-11-20, con las placas ya armadas, se confirmó que los botones del guante funcionan correctamente. En esa misma sesión el módulo MPU6050 de la placa dejó de responder (diagnóstico completo: SCL atorado cerca de 0V, descartado cableado/código/soldadura) — quedó dañado, probablemente por manipulación/estática mientras se revisaban los botones. El 2026-11-30 la usuaria compró el módulo de reemplazo. **Falta:** soldarlo a la placa y volver a correr `i2c_scanner_guante.ino` para confirmar que se detecta en 0x68 antes de retomar el sketch principal.
+Se cargó el KiCad del guante al repo (`kicad_guante/`) y se revisó: sin errores. Con el MPU viejo, SDA/SCL leían LOW (bus I2C colgado); se encontró que al resoldar se habían levantado anillos de cobre y faltaba continuidad (probable causa de los MPU dañados: GND flotante). La usuaria **rearmó todo en una placa nueva y las continuidades quedaron en orden; todavía no se energiza ni se prueba**. La ESP32 tiene cargado el diagnóstico `firmware/diagnostico_lineas_i2c`. **Siguiente paso:** medir voltajes con USB (3V3, VCC del módulo, SDA/SCL ~3.3 V, temperatura), correr `i2c_scanner_guante.ino` (0x68) y luego `mouseconadapparagarra.ino`. Detalle completo en `ESTADO_ACTUAL.md` (Historial 2026-12-01) y en `docs/chats/2026-12-01_sesion_jordi-pc.md`. Ojo: `ESP32_BLE_Mouse` necesita el parche de `firmware/NOTA_BLE_MOUSE_PARCHE.md`.
 
-> `CLAUDE.md` tiene instrucciones de sincronización con el repo de GitHub (pull al abrir, commit+push al terminar) — síguelas siempre para que ambas computadoras vean el mismo estado.
+> `CLAUDE.md` tiene instrucciones de sincronización con el repo de GitHub (pull al abrir, commit+push al terminar) y de registrar los chats en `docs/chats/` — síguelas siempre para que ambas computadoras vean el mismo estado.

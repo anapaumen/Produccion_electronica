@@ -60,3 +60,7 @@ Registro de lo que la usuaria dijo y de lo que se hizo. Mantener en este formato
 
 23. Usuaria: "voy a desoldar y usar una placa nueva, desoldaré todo; dime a qué temperatura la pistola de calor es de boquilla grande."
 24. Claude: recomendó 320-350 °C (estaño con plomo ~300-330; sin plomo máx. ~350-370), flujo de aire bajo, flux, boquilla en movimiento, máx. 20-30 s por zona, retirar ESP32/MPU/pantalla antes, proteger vecinos con Kapton, y malla/bomba para limpiar barriles; el flex (poliimida + refuerzo FR4 0.2 mm) no tolera calor prolongado. En la placa nueva: verificar continuidad de los 4 pines del MPU y soldar GND primero antes de energizar.
+
+## Cierre de sesión (PC de la usuaria)
+25. Usuaria: "listo, ya soldamos todo nuevo en una placa nueva y en continuidades todo en orden; seguiremos en la otra computadora, guarda cambios todo por ahorita aquí."
+26. Claude: actualizó `ESTADO_ACTUAL.md` (Historial 2026-12-01), `CONTEXTO_RAPIDO.md` y `docs/CONTEXTO_PENDIENTES.md`, y subió todo. **Estado:** placa nueva soldada, continuidad OK, sin energizar; ESP32 con `diagnostico_lineas_i2c` cargado. **Sigue:** voltajes con USB → escáner I2C → sketch del mouse → soldar R1/C2/pantalla.
