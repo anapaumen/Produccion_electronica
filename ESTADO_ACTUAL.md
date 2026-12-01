@@ -200,6 +200,7 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
   3. Tres ítems de "Antes de pedir a JLC" (aplicar cambios de esquemático/layout, Gerbers/BOM/CPL, vista previa de ensamblado) seguían marcados como abiertos aunque las placas ya llegaron fabricadas y armadas — no podían seguir pendientes.
 - Hallazgo menor sin corregir (solo informativo): `docs/revision_pcb/VERIFICACION_ESQUEMATICO_FINAL_3_agentes.md` (2026-10-23) trae un snippet de firmware con los pines de la garra viejos (`AIN1=4, PWM=15`), de antes del intercambio IO15/IO4 del 2026-10-24. No es la fuente de verdad, no se tocó.
 - `CLAUDE.md` se actualiza con el flujo de sincronización del repo (pull antes de empezar, commit + push al terminar cada sesión con avances), para que ambas computadoras/sesiones de Claude vean siempre el mismo estado.
+- Se agrega `firmware/` al repo con copia de los 4 sketches reales (`mouseconadapparagarra.ino`, `pruebareceptora.ino`, `i2c_scanner_guante.ino`, `air_mouse.ino` histórico), copiados desde `Documents\Arduino\...`. Los proyectos de Altium (robot) y KiCad (guante) **no se subieron**: la usuaria los agregará ella misma desde la otra computadora. Las bibliotecas (`Adafruit_MPU6050`, `ESP32_BLE_Mouse`) tampoco están en el repo; instalar aparte.
 
 ### 2026-11-30
 - La usuaria compró el módulo MPU6050 de reemplazo (ver entrada 2026-11-20, diagnóstico del módulo dañado). Pendiente: soldarlo a la placa del guante y volver a correr el escáner I2C / el sketch principal para confirmar que ya se detecta.
