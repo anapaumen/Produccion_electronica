@@ -18,6 +18,15 @@ Este proyecto vive también en `https://github.com/anapaumen/Produccion_electron
 2. Es un repo **público**: no subir credenciales, tokens, ni nada sensible. El historial de commits y el contenido son visibles para cualquiera.
 3. Punto de entrada para una sesión nueva en otra computadora: leer primero `CONTEXTO_RAPIDO.md` (resumen de 1 página con "dónde nos quedamos" y qué leer después).
 
+## Registro de chats y comentarios (OBLIGATORIO para todo Claude, en cualquier computadora)
+
+Cada vez que la usuaria mande algo (comentarios, decisiones, archivos, capturas, correcciones), **ir guardando una copia en markdown** en `docs/chats/`:
+
+1. Un archivo por sesión: `docs/chats/AAAA-MM-DD_sesion_<computadora-o-usuario>.md` (si ya existe el del día en esa computadora, seguir agregando).
+2. Contenido: (a) **comentarios de la usuaria** casi textuales, numerados; (b) **acciones de Claude** y su resultado; (c) **estado al cierre** y qué sigue. Anotar también archivos nuevos que entregó la usuaria y dónde quedaron.
+3. Actualizarlo **durante** la sesión, no solo al final (así la otra computadora y el otro Claude ven el hilo completo tras el `git pull`). No borrar entradas previas; no subir nada sensible (repo público).
+4. Se hace commit + push junto con lo demás al terminar. Este registro complementa, no reemplaza, a `ESTADO_ACTUAL.md`.
+
 ## Instrucciones para Claude al iniciar cada sesión
 
 1. **Leer antes de responder cualquier cosa del proyecto:**
@@ -81,6 +90,7 @@ Guante con ESP32 que funciona como **Air Mouse BLE** para la computadora (uso pr
 CLAUDE.md                 ← este archivo (instrucciones + contexto estable)
 CONTEXTO_RAPIDO.md        ← punto de entrada para una sesión nueva en otra computadora (2026-12-01)
 ESTADO_ACTUAL.md          ← fase actual, pendientes e historial (se actualiza cada sesión)
+kicad_guante/                                  ← proyecto KiCad de la PCB del guante (Guante.kicad_pro; production/ = Gerbers/BOM/CPL; cargado 2026-12-01 sin .history)
 firmware/                 ← copia de los sketches reales (2026-12-01); originales en Documents\Arduino\...
   mouseconadapparagarra/mouseconadapparagarra.ino   ← guante (emisor)
   pruebareceptora/pruebareceptora.ino               ← robot (receptor)
@@ -93,6 +103,7 @@ esquematico/
   CONEXIONES_VERSION_FINAL_2026-10-23.md       ← versión anterior (historial)
   GUANTE_conexiones_2026-10-24.md              ← PCB del guante (KiCad). El cuerpo del md tiene errores: mandan las notas y el esquemático de KiCad (capturas de la usuaria)
 docs/
+  chats/                                       ← registro por sesión de comentarios de la usuaria y chats (ver regla arriba)
   CONTEXTO_ROBOT.md                            ← contexto compacto: hardware del robot (2026-12-01)
   CONTEXTO_GUANTE.md                           ← contexto compacto: hardware del guante (2026-12-01)
   CONTEXTO_FIRMWARE.md                         ← contexto compacto: firmware de ambas placas (2026-12-01)
