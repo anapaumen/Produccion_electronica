@@ -6,8 +6,13 @@ Este archivo se carga automáticamente cuando Claude Code se abre en esta carpet
 
 Este proyecto vive también en `https://github.com/anapaumen/Produccion_electronica` (repo público). La usuaria lo retoma desde distintas computadoras, cada una con su propia sesión de Claude, así que **esta carpeta puede haber cambiado desde la última vez que la viste**.
 
-0. **Al abrir la carpeta, antes de leer nada ni responder nada del proyecto:** correr `git pull` (avisar si hay cambios nuevos o conflictos; no resolver un conflicto de fusión por cuenta propia, preguntar a la usuaria qué versión vale).
-1. **Al terminar cada sesión con avances** (además de actualizar `ESTADO_ACTUAL.md`, ver regla 4 más abajo): `git add` de los archivos tocados, `git commit` con un mensaje corto que resuma el avance, y `git push`. Así la siguiente sesión (en esta u otra computadora) ya ve el estado actualizado. Si `git push` falla por cambios remotos nuevos, hacer `git pull` primero y resolver o avisar, nunca forzar (`--force`).
+0. **Al abrir la carpeta, antes de leer nada ni responder nada del proyecto, revisar cambios en este orden:**
+   a. `git status` — si hay cambios locales sin commitear (de una sesión anterior que se cortó), revisarlos con la usuaria antes de seguir; no descartarlos.
+   b. `git pull` (o `git fetch` + comparar) — traer lo que haya subido otra computadora. Avisar si hay cambios nuevos y resumir qué trajeron. Si hay conflicto de fusión, no resolverlo por cuenta propia: preguntar a la usuaria qué versión vale.
+   c. **Comparar `firmware/<sketch>/<sketch>.ino` contra el original en `Documents\Arduino\<sketch>\<sketch>.ino`** (incluye `mouseconadapparagarra`, `pruebareceptora`, `i2c_scanner_guante`). Si difieren, decir cuál archivo es más reciente (fecha de modificación) y preguntar a la usuaria cuál vale antes de sobrescribir nada — pudo haber editado el `.ino` real en Arduino IDE sin que el repo se enterara.
+1. **Al terminar cada sesión con avances** (además de actualizar `ESTADO_ACTUAL.md`, ver regla 4 más abajo):
+   - Si se editó algún sketch en `Documents\Arduino\...`, copiar esa versión a su `firmware/<sketch>/` correspondiente en esta carpeta, para que el repo y lo que de verdad está en la placa no se desincronicen.
+   - `git add` de los archivos tocados, `git commit` con un mensaje corto que resuma el avance, y `git push`. Así la siguiente sesión (en esta u otra computadora) ya ve el estado actualizado — **el local y el repo deben quedar iguales siempre al cerrar la sesión**, nunca uno adelantado al otro. Si `git push` falla por cambios remotos nuevos, hacer `git pull` primero y resolver o avisar, nunca forzar (`--force`).
 2. Es un repo **público**: no subir credenciales, tokens, ni nada sensible. El historial de commits y el contenido son visibles para cualquiera.
 3. Punto de entrada para una sesión nueva en otra computadora: leer primero `CONTEXTO_RAPIDO.md` (resumen de 1 página con "dónde nos quedamos" y qué leer después).
 
