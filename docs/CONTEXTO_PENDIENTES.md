@@ -42,4 +42,4 @@ Esa sección tiene varios ítems marcados `[ ]` (abiertos) que en realidad ya qu
 
 ## Siguiente acción más urgente
 
-**Soldar el MPU6050 de reemplazo a la placa del guante y volver a correr `i2c_scanner_guante.ino` (115200 baud) para confirmar "Dispositivo encontrado en 0x68".** Es el único paso que bloquea retomar la Fase 3 (MPU) y, con ella, volver a probar el Air Mouse completo. Todo lo demás de la lista puede esperar o avanzarse en paralelo (p. ej. comprar MT3608/C2, o las pruebas del robot que no dependen del MPU).
+**(Actualizado 2026-12-01)** La placa nueva del guante ya está soldada y con continuidades en orden, pero **no se ha energizado**. Hacer, en este orden: 1) con USB, medir 3V3, VCC del módulo, SDA/SCL (~3.3 V) y tocar el chip (máx. 1 min); 2) correr `i2c_scanner_guante.ino` → "0x68"; 3) subir `mouseconadapparagarra.ino` y probar el Air Mouse (la ESP32 hoy tiene cargado `diagnostico_lineas_i2c`); 4) soldar R1, C2 y la pantalla. Ver `ESTADO_ACTUAL.md` → Historial 2026-12-01.

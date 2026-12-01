@@ -1,0 +1,6 @@
+# Archivos de bloqueo y temporales de KiCad (cambian en cada computadora)
+*.lck
+~*.lck
+*-backups/
+fp-info-cache
+*.kicad_prl
