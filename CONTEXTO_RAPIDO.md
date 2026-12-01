@@ -8,7 +8,7 @@ Guante con ESP32 que funciona como **Air Mouse BLE** (mueve el cursor con un gir
 | --- | --- |
 | 1. Hardware | ✅ Ambas placas armadas (2026-11-20) |
 | 2. Comunicación USB | ✅ Ambas cargan programa |
-| 3. MPU del guante | 🔧 Botones ya funcionan; el MPU6050 original se dañó, se compró reemplazo (2026-11-30), falta soldarlo y probar |
+| 3. MPU del guante | ✅ Botones funcionan; MPU de reemplazo soldado en placa nueva, confirmado por el escáner I2C en 0x68 (2026-12-01); falta probar con el sketch principal |
 | 4. ESP-NOW | ✅ Enlace verificado (0% pérdida); falta el paquete binario |
 | 5+. Motores/garra | ⏭ Pendiente |
 
@@ -21,8 +21,8 @@ Guante con ESP32 que funciona como **Air Mouse BLE** (mueve el cursor con un gir
 - `docs/CONTEXTO_FIRMWARE.md` — estado del firmware de ambos sketches, pines corregidos, pendientes de código.
 - `docs/CONTEXTO_PENDIENTES.md` — checklist único y vigente de qué falta comprar/armar/probar ahora mismo.
 
-## Dónde nos quedamos (2026-12-01, sesión en la PC de la usuaria)
+## Dónde nos quedamos (2026-12-01)
 
-Se cargó el KiCad del guante al repo (`kicad_guante/`) y se revisó: sin errores. Con el MPU viejo, SDA/SCL leían LOW (bus I2C colgado); se encontró que al resoldar se habían levantado anillos de cobre y faltaba continuidad (probable causa de los MPU dañados: GND flotante). La usuaria **rearmó todo en una placa nueva y las continuidades quedaron en orden; todavía no se energiza ni se prueba**. La ESP32 tiene cargado el diagnóstico `firmware/diagnostico_lineas_i2c`. **Siguiente paso:** medir voltajes con USB (3V3, VCC del módulo, SDA/SCL ~3.3 V, temperatura), correr `i2c_scanner_guante.ino` (0x68) y luego `mouseconadapparagarra.ino`. Detalle completo en `ESTADO_ACTUAL.md` (Historial 2026-12-01) y en `docs/chats/2026-12-01_sesion_jordi-pc.md`. Ojo: `ESP32_BLE_Mouse` necesita el parche de `firmware/NOTA_BLE_MOUSE_PARCHE.md`.
+Se cargó el KiCad del guante al repo (`kicad_guante/`) y se revisó: sin errores. Con el MPU viejo, SDA/SCL leían LOW (bus I2C colgado); se encontró que al resoldar se habían levantado anillos de cobre y faltaba continuidad (probable causa de los MPU dañados: GND flotante). La usuaria **rearmó todo en una placa nueva**, y ya corrió `i2c_scanner_guante.ino`: **el MPU aparece en 0x68, estable**. **Siguiente paso:** subir `mouseconadapparagarra.ino` y probar botones + MPU juntos (calibrar guante quieto ~5 s, emparejar Bluetooth, probar cursor y clics); luego soldar R1 (47 kΩ), C2 (100 nF) y la pantalla. Detalle completo en `ESTADO_ACTUAL.md` (Historial 2026-12-01) y en `docs/chats/2026-12-01_sesion_jordi-pc.md`. Ojo: `ESP32_BLE_Mouse` necesita el parche de `firmware/NOTA_BLE_MOUSE_PARCHE.md`.
 
 > `CLAUDE.md` tiene instrucciones de sincronización con el repo de GitHub (pull al abrir, commit+push al terminar) y de registrar los chats en `docs/chats/` — síguelas siempre para que ambas computadoras vean el mismo estado.

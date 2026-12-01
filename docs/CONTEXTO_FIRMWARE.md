@@ -35,7 +35,7 @@ Solo recibe y muestra mensajes ESP-NOW (texto), con número de secuencia para de
 
 ## i2c_scanner_guante.ino
 
-Sketch de diagnóstico creado el 2026-11-20 para aislar el problema del MPU (ver `ESTADO_ACTUAL.md`, entrada "2026-11-20 (noche)"): escanea el bus I2C y reporta si algo responde en 0x68/0x69. Con el MPU dañado reportó "Nada respondió en el bus I2C" de forma consistente, lo que — junto con continuidad SDA/SCL buena y voltaje DC con SCL atorado en 0V — llevó a la conclusión de que el módulo físico estaba dañado. Usar este mismo sketch para validar el MPU de reemplazo (comprado 2026-11-30) antes de volver al sketch principal.
+Sketch de diagnóstico creado el 2026-11-20 para aislar el problema del MPU (ver `ESTADO_ACTUAL.md`, entrada "2026-11-20 (noche)"): escanea el bus I2C y reporta si algo responde en 0x68/0x69. Con el MPU dañado reportó "Nada respondió en el bus I2C" de forma consistente, lo que — junto con continuidad SDA/SCL buena y voltaje DC con SCL atorado en 0V — llevó a la conclusión de que el módulo físico estaba dañado. **Usado de nuevo el 2026-12-01 sobre la placa nueva del guante (MPU de reemplazo): detecta el MPU en 0x68, estable** — ya se puede pasar al sketch principal.
 
 ## Pendientes de firmware (no implementados aún)
 
@@ -49,4 +49,6 @@ Sketch de diagnóstico creado el 2026-11-20 para aislar el problema del MPU (ver
 
 ## Episodio MPU6050 dañado (resumen; detalle completo en `ESTADO_ACTUAL.md`)
 
-2026-11-20: tras corregir los pines de botones y subir el código, el MPU dejó de responder (antes de ese cambio sí funcionaba). Diagnóstico con `i2c_scanner_guante.ino` + continuidad + voltaje DC concluyó que el módulo MPU6050 soldado a la placa del guante está dañado (SCL atorado en 0V), no es cableado ni código. La usuaria compró un reemplazo el 2026-11-30, pendiente de soldar y re-probar con el mismo escáner antes de volver a correr `mouseconadapparagarra.ino`.
+2026-11-20: tras corregir los pines de botones y subir el código, el MPU dejó de responder (antes de ese cambio sí funcionaba). Diagnóstico con `i2c_scanner_guante.ino` + continuidad + voltaje DC concluyó que el módulo MPU6050 soldado a la placa del guante está dañado (SCL atorado en 0V), no es cableado ni código. La usuaria compró un reemplazo el 2026-11-30.
+
+2026-12-01: al intentar resoldar el MPU nuevo en la placa original, SDA/SCL volvieron a leer LOW de forma fija (mismo síntoma). Se encontró que al resoldar se habían levantado anillos de cobre, dejando varios pines sin continuidad — hipótesis fuerte: GND del módulo flotando/intermitente con VCC/SDA/SCL conectados (corriente por los diodos ESD del chip), causa probable también del primer MPU dañado. La usuaria desoldó todo y **rearmó en una placa nueva**; con continuidad ya confirmada, `i2c_scanner_guante.ino` detecta el MPU en **0x68, estable**. Pendiente: subir `mouseconadapparagarra.ino` y probar botones + MPU juntos.

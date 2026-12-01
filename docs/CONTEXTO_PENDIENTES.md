@@ -11,7 +11,8 @@ No hay más compras pendientes: todo lo demás del robot y del guante está conf
 
 ## Pruebas físicas / armado pendientes
 
-- [ ] **Soldar el MPU6050 de reemplazo** y correr `i2c_scanner_guante.ino` para confirmar que aparece en 0x68/0x69, antes de volver al sketch principal. *(Ver "Siguiente acción más urgente" abajo — el módulo anterior quedó dañado, SCL atorado en 0V, diagnosticado el 2026-11-20.)*
+- [x] Soldar el MPU6050 de reemplazo en la placa nueva y correr `i2c_scanner_guante.ino` — confirmado 2026-12-01: aparece en **0x68**, estable.
+- [ ] **Subir `mouseconadapparagarra.ino` y probar botones + MPU juntos** en la placa nueva (calibrar guante quieto, emparejar Bluetooth, probar cursor y clics). *(Ver "Siguiente acción más urgente" abajo.)*
 - [ ] **Cable del JGA (crítico):** armar la carcasa 1×6 por función con multímetro — VCC → J2 pin 5, GND → J2 pin 2. Sin esto no se puede energizar el motorreductor con seguridad.
 - [ ] Probar el encoder del JGA a 3.3V.
 - [ ] Medir continuidad de los pares de bobinas de cada 17HS4401 (pines 1-2 y 3-4 de P1/P2, ~1.5 Ω esperados).
@@ -42,4 +43,4 @@ Esa sección tiene varios ítems marcados `[ ]` (abiertos) que en realidad ya qu
 
 ## Siguiente acción más urgente
 
-**(Actualizado 2026-12-01)** La placa nueva del guante ya está soldada y con continuidades en orden, pero **no se ha energizado**. Hacer, en este orden: 1) con USB, medir 3V3, VCC del módulo, SDA/SCL (~3.3 V) y tocar el chip (máx. 1 min); 2) correr `i2c_scanner_guante.ino` → "0x68"; 3) subir `mouseconadapparagarra.ino` y probar el Air Mouse (la ESP32 hoy tiene cargado `diagnostico_lineas_i2c`); 4) soldar R1, C2 y la pantalla. Ver `ESTADO_ACTUAL.md` → Historial 2026-12-01.
+**(Actualizado 2026-12-01)** La placa nueva del guante ya está soldada, con continuidades en orden, y el escáner I2C ya confirmó el MPU en **0x68**. Sigue, en este orden: 1) subir `mouseconadapparagarra.ino` y probar el Air Mouse (calibrar guante quieto ~5 s, emparejar Bluetooth, probar cursor y clics); 2) soldar R1 (47 kΩ), C2 (100 nF) y la pantalla. Ver `ESTADO_ACTUAL.md` → Historial 2026-12-01.
