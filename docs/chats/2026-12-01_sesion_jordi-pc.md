@@ -39,3 +39,7 @@ Registro de lo que la usuaria dijo y de lo que se hizo. Mantener en este formato
 ## Aclaración de la usuaria y paso a parte B
 10. Usuaria: puntas juntas = 0.4 Ω; los "0.6 Ω" eran continuidad entre el pin SDA/SCL de la ESP32 y su pin correspondiente (no un corto a GND); entre SDA y SCL ~4.x kΩ.
 11. Claude corrigió su lectura: las pistas SDA/SCL tienen ~0.2 Ω → continuidad buena, NO hay corto. Medir resistencia a través de chips sin alimentar no es concluyente (pull-ups + diodos internos + C1/regulador). Se pasa a parte B (con USB): 3V3, VCC del módulo, SDA/SCL en reposo (~3.3 V), VIN (~4.5-5 V), temperatura del chip, escáner I2C (0x68).
+
+## Prueba del Air Mouse con el sketch del repo
+12. Usuaria: "voy a conectarlo y revisa si funciona; probemos el código del repo a ver si hacemos funcionar el mouse aéreo; dime de qué estar pendiente para evitar que se queme."
+13. Claude leyó `firmware/mouseconadapparagarra/mouseconadapparagarra.ino`: usa I2C por defecto (21/22), botones 32/33/25 con INPUT_PULLUP, ENVIAR_CLICS=true, calibra 3 s + 2 s al arrancar, ESP-NOW a la receptora (fallos de envío son inofensivos si no hay receptora), BLE mouse. No usa flex, pantalla ni SW5. No se pudo compilar desde la terminal (sin arduino-cli). Se entregó lista de precauciones (no conectar/desconectar nada con USB puesto, vigilar temperatura/3V3, no doblar la placa encendida, etc.).
