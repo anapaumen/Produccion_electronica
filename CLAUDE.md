@@ -63,16 +63,17 @@ Guante con ESP32 que funciona como **Air Mouse BLE** para la computadora (uso pr
 
 **Lección aprendida:** el Pololu DRV8825 tiene **pull-down** interno en SLEEP (1 MΩ) y RESET (100 kΩ); deben ir a alto. No confundir con el A4988 (que sí trae pull-up en SLEEP). Verificar siempre contra el datasheet antes de afirmar comportamiento de un módulo.
 
-**Archivos de código (viven en la carpeta de Arduino, no aquí):**
+**Archivos de código:** copia de trabajo en `firmware/` dentro de esta misma carpeta (se sube al repo); la usuaria compila y sube desde Arduino IDE abriendo el `.ino` desde `C:\Users\Ana Paula\Documents\Arduino\...` como siempre — **si edita el código, hacerlo en ambos lados** (o copiar el de Arduino a `firmware/` al terminar la sesión) para que no se desincronicen.
 
 | Placa | Sketch | Notas |
 | --- | --- | --- |
-| Guante (emisor) | `C:\Users\Ana Paula\Documents\Arduino\mouseconadapparagarra\mouseconadapparagarra.ino` | Evolución de `air_mouse.ino` (versión original, ya no se usa) |
-| Robot (receptor) | `C:\Users\Ana Paula\Documents\Arduino\pruebareceptora\pruebareceptora.ino` | Por ahora solo recibe y muestra mensajes |
+| Guante (emisor) | `firmware/mouseconadapparagarra/mouseconadapparagarra.ino` (original en `Documents\Arduino\mouseconadapparagarra\`) | Evolución de `firmware/air_mouse_original_no_se_usa/air_mouse.ino` (versión original, ya no se usa) |
+| Robot (receptor) | `firmware/pruebareceptora/pruebareceptora.ino` (original en `Documents\Arduino\pruebareceptora\`) | Por ahora solo recibe y muestra mensajes |
+| Diagnóstico | `firmware/i2c_scanner_guante/i2c_scanner_guante.ino` (original en `Documents\Arduino\i2c_scanner_guante\`) | Escáner I2C creado 2026-11-20 para diagnosticar el MPU6050 |
 
-`pruebamotores4dedic`, `pruebaoficialmotores` y `pruebamotoreserwin` **no son de este proyecto**.
+`pruebamotores4dedic`, `pruebaoficialmotores` y `pruebamotoreserwin` **no son de este proyecto** (no están en `firmware/`).
 
-**Bibliotecas:** `Adafruit_MPU6050`, `ESP32_BLE_Mouse` (T-vK, copia local en `Documents\Arduino\libraries\ESP32_BLE_Mouse`).
+**Bibliotecas (no están en el repo, instalar aparte en la otra computadora):** `Adafruit_MPU6050` (Library Manager de Arduino IDE), `ESP32_BLE_Mouse` (T-vK, https://github.com/T-vK/ESP32-BLE-Mouse — copia local en `Documents\Arduino\libraries\ESP32_BLE_Mouse`, instalar ahí en la otra computadora).
 
 **ESP-NOW:** MAC de la receptora `E0:8C:FE:61:41:40`, canal 1, unicast, sin cifrado. Monitor serie a 115200 baud.
 
@@ -83,6 +84,11 @@ CLAUDE.md                 ← este archivo (instrucciones + contexto estable)
 CONTEXTO_RAPIDO.md        ← punto de entrada para una sesión nueva en otra computadora (2026-12-01)
 ESTADO_ACTUAL.md          ← fase actual, pendientes e historial (se actualiza cada sesión)
 kicad_guante/                                  ← proyecto KiCad de la PCB del guante (Guante.kicad_pro; production/ = Gerbers/BOM/CPL; cargado 2026-12-01 sin .history)
+firmware/                 ← copia de los sketches reales (2026-12-01); originales en Documents\Arduino\...
+  mouseconadapparagarra/mouseconadapparagarra.ino   ← guante (emisor)
+  pruebareceptora/pruebareceptora.ino               ← robot (receptor)
+  i2c_scanner_guante/i2c_scanner_guante.ino         ← diagnóstico I2C (creado 2026-11-20)
+  air_mouse_original_no_se_usa/air_mouse.ino        ← versión original, ya no se usa, solo historial
 esquematico/
   descripci_n_del_esquem_tico_electr_nico.md   ← conexiones oficiales de la PCB del robot
   esquematico_pcb_2026-10-22.jpeg              ← imagen del esquemático
