@@ -8,7 +8,7 @@ Guante con ESP32 que funciona como **Air Mouse BLE** (mueve el cursor con un gir
 | --- | --- |
 | 1. Hardware | ✅ Ambas placas armadas (2026-11-20) |
 | 2. Comunicación USB | ✅ Ambas cargan programa |
-| 3. MPU del guante | ✅ Botones funcionan; MPU de reemplazo soldado en placa nueva, confirmado por el escáner I2C en 0x68 (2026-12-01); falta probar con el sketch principal |
+| 3. MPU del guante | ✅ **Completa.** Air Mouse completo probado en la placa nueva: botones + MPU funcionando, cursor y clics OK (2026-12-01) |
 | 4. ESP-NOW | ✅ Enlace verificado (0% pérdida); falta el paquete binario |
 | 5+. Motores/garra | ⏭ Pendiente |
 
@@ -23,6 +23,6 @@ Guante con ESP32 que funciona como **Air Mouse BLE** (mueve el cursor con un gir
 
 ## Dónde nos quedamos (2026-12-01)
 
-Se cargó el KiCad del guante al repo (`kicad_guante/`) y se revisó: sin errores. Con el MPU viejo, SDA/SCL leían LOW (bus I2C colgado); se encontró que al resoldar se habían levantado anillos de cobre y faltaba continuidad (probable causa de los MPU dañados: GND flotante). La usuaria **rearmó todo en una placa nueva**, y ya corrió `i2c_scanner_guante.ino`: **el MPU aparece en 0x68, estable**. **Siguiente paso:** subir `mouseconadapparagarra.ino` y probar botones + MPU juntos (calibrar guante quieto ~5 s, emparejar Bluetooth, probar cursor y clics); luego soldar R1 (47 kΩ), C2 (100 nF) y la pantalla. Detalle completo en `ESTADO_ACTUAL.md` (Historial 2026-12-01) y en `docs/chats/2026-12-01_sesion_jordi-pc.md`. Ojo: `ESP32_BLE_Mouse` necesita el parche de `firmware/NOTA_BLE_MOUSE_PARCHE.md`.
+Se cargó el KiCad del guante al repo (`kicad_guante/`) y se revisó: sin errores. Con el MPU viejo, SDA/SCL leían LOW (bus I2C colgado); se encontró que al resoldar se habían levantado anillos de cobre y faltaba continuidad (probable causa de los MPU dañados: GND flotante). La usuaria **rearmó todo en una placa nueva**, confirmó el MPU en 0x68 con `i2c_scanner_guante.ino`, y luego subió `mouseconadapparagarra.ino`: **el Air Mouse completo funciona** (cursor por giroscopio + clics). **Fase 3 cerrada.** **Siguiente paso:** soldar R1 (47 kΩ), C2 (100 nF) y la pantalla (aún sin poner) y programar flex/pantalla. Detalle completo en `ESTADO_ACTUAL.md` (Historial 2026-12-01) y en `docs/chats/2026-12-01_sesion_jordi-pc.md`. Ojo: `ESP32_BLE_Mouse` necesita el parche de `firmware/NOTA_BLE_MOUSE_PARCHE.md`.
 
 > `CLAUDE.md` tiene instrucciones de sincronización con el repo de GitHub (pull al abrir, commit+push al terminar) y de registrar los chats en `docs/chats/` — síguelas siempre para que ambas computadoras vean el mismo estado.

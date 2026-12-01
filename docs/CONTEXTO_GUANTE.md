@@ -55,13 +55,13 @@ Circuito: `3.3V → flex → FLEX (IO34) → R1 47kΩ → GND`, más `C2 100nF 0
 - **Único pendiente de compra:** C2 (100nF 0805) y MT3608 (boost LiPo→5.0V).
 - **Placa física:** llegó armada y soldada (2026-11-20).
 - **Botones: confirmado que funcionan** (continuidad en J5 pines 6/7/8/9, probada 2026-11-20).
-- **MPU6050: original dañado, reemplazo soldado en una placa nueva del guante (tras encontrarse que resoldar en la placa original levantó pads de cobre); confirmado por `i2c_scanner_guante.ino` en 0x68, estable (2026-12-01)** (ver sección 3).
+- **MPU6050: episodio cerrado.** Original dañado → reemplazo soldado en una placa nueva del guante (resoldar en la original levantó pads de cobre) → confirmado por `i2c_scanner_guante.ino` en 0x68 → **Air Mouse completo probado y funcionando** (botones + MPU, cursor y clics) (2026-12-01).
 
 ## 6. Pendientes "al armar" específicos del guante
 
 1. Confirmar con multímetro que la pata central de SW1 es la común (antes de dar por bueno el cableado de la sección 2).
 2. Ajustar el MT3608 a 5.0V **antes** de conectarlo a J4 (cuando se compre).
-3. ✅ MPU6050 de reemplazo soldado en placa nueva, confirmado en 0x68 con `i2c_scanner_guante.ino` (2026-12-01). Sigue: subir el sketch principal (`mouseconadapparagarra.ino`) y probar botones + MPU juntos.
+3. ✅ MPU6050 de reemplazo soldado en placa nueva; Air Mouse completo probado con `mouseconadapparagarra.ino` y funcionando (botones + MPU, cursor y clics) (2026-12-01).
 4. Firmware pendiente (ver `docs/NOTAS_FIRMWARE_GUANTE.md`): confirmar pines de botones ya corregidos en el sketch, implementar lectura de pantalla y de flex, definir uso de SW5.
 
 ## 7. Nota de consistencia entre documentos fuente
