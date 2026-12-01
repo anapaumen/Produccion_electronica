@@ -54,10 +54,19 @@ Esto es **anterior** al intercambio de IO15/IO4 confirmado el 2026-10-24 (ver `C
   - Confirmar si el brazo (eje Y) cae al desenergizarse y si hace falta una solución mecánica.
 - **Firmware pendiente para el robot** (después de las pruebas físicas): pines de garra `G_AIN1 15`, `G_PWM 4` en el sketch; posible inversión de DIR por el cambio de P1/P2; sketch de prueba del motorreductor (abrir/cerrar/detener, PWM ≤60%, tiempo máximo); sketch de jog + "fijar cero" + límites por software para los steppers.
 
+## Proyecto Altium en el repo (`altium_robot/`, cargado 2026-12-01)
+
+- Proyecto completo: `Motores.PrjPcb` (proyecto), `Sheet1.SchDoc` (esquemático), `PCB1.PcbDoc` (layout), `Motores.BomDoc`, y `Project Outputs for Motores/` (Gerbers, taladros, pick & place, BOM en `.xlsx`, reporte DRC). **No se incluyó** `History/` (versionado local de Altium, ~120 MB, se regenera solo) ni `__Previews/` (caché); ver `.gitignore`.
+- `SchDoc` y `PcbDoc` son formato binario propio de Altium (OLE compound file): **no se pueden leer ni abrir como texto**, solo con Altium Designer instalado. Lo que sí se pudo leer y verificar como texto plano: el BOM, el pick & place (posición y rotación de cada componente) y el reporte DRC.
+- **DRC (`Design Rule Check - PCB1.drc`, 2026-10-24): 0 violaciones** en las 18 reglas corridas (clearance, cortos, ancho de pista por clase de red, anillo mínimo, hole-to-hole, antenas, etc.).
+- **Clases de red confirmadas en el DRC, coinciden con lo documentado arriba:** `Potencia` (gap 0.3mm, ancho 1.5–3mm, preferido 2mm), `Motor` (ancho 0.8–2mm, preferido 1mm), `3.3V` (ancho 0.4–1mm, preferido 0.5mm), señales generales (ancho 0.15–0.3mm, preferido 0.2mm).
+- **Componentes del pick & place, confirman el pinout/posición documentados arriba:** U0 ESP32-DevKitC, U1/U2 DRV8825 (stepper driver), U3 ROB-14450 (TB6612FNG), D1 Schottky SS54FSH, J1 bornera 2 pines, J2 header 6 pines (JGA+encoder), P1/P2 headers 4 pines, R1–R4 10kΩ 0805, C1 470µF, C2/C3 100µF, C4/C5 100nF. Todo consistente, sin sorpresas.
+
 ## Archivos relacionados
 
 - `esquematico/CONEXIONES_VERSION_FINAL_2026-10-24.md` — fuente de verdad de todas las conexiones (reemplaza a la del 10-23).
 - `docs/revision_pcb/VERIFICACION_ESQUEMATICO_FINAL_3_agentes.md` — verificación de pinouts y condiciones críticas de armado (ver advertencia arriba sobre el snippet desactualizado).
 - `docs/REGLAS_DISENO_JLC_ALTIUM.md` — reglas de diseño JLC→Altium usadas en el layout.
 - `docs/CHECKLIST_LAYOUT_PCB.md`, `docs/DIAGRAMA_ACOMODO_PCB.jpg` — checklist y diagrama de acomodo del layout (ya completado).
+- `altium_robot/` — proyecto Altium real (esquemático, PCB, Gerbers, BOM, DRC). Ver nota arriba.
 - `ESTADO_ACTUAL.md` — estado general del proyecto, compras e historial completo.

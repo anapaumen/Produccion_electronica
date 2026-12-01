@@ -223,6 +223,15 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 - **Fase 3 (MPU) queda completa.** Cierra también el episodio de reparación: MPU dañado por GND flotante al resoldar → placa nueva → escáner I2C en 0x68 → sketch principal probado con éxito.
 - Sigue pendiente: soldar R1 (47 kΩ), C2 (100 nF) y la pantalla en la placa nueva (aún sin poner), y programar flex/pantalla.
 
+### 2026-12-01 (proyecto Altium del robot cargado al repo)
+- La usuaria entregó `Motores.zip` (proyecto Altium del robot, carpeta `Motores/`). Se descomprimió en `altium_robot/` dentro del repo, **excluyendo `History/`** (versionado local de Altium, ~120 MB de respaldos `.PcbDoc.Zip`/`.PrjPcb.Zip`/`.BomDoc.Zip`, se regenera solo) y `__Previews/` (caché de vista previa). Se agregaron esas rutas a `.gitignore` para que no se vuelvan a subir si alguien recomprime el proyecto completo.
+- `Sheet1.SchDoc` y `PCB1.PcbDoc` son binarios propios de Altium (OLE compound file): **no se pueden leer como texto ni abrir sin Altium Designer instalado.** Sí se pudieron leer y verificar como texto plano: `Motores.PrjPcb` (config de proyecto), `Motores.BomDoc`, y todo `Project Outputs for Motores/` (Gerbers, taladros, pick & place, BOM en `.xlsx`, reporte DRC).
+- **Verificación cruzada contra la documentación existente — todo coincide, sin inconsistencias encontradas:**
+  - DRC (`Design Rule Check - PCB1.drc`, corrido 2026-10-24): **0 violaciones** en las 18 reglas (clearance, cortos, ancho de pista, anillo mínimo, hole-to-hole, antenas, etc.).
+  - Clases de red del DRC coinciden con `docs/CONTEXTO_ROBOT.md`/`docs/REGLAS_DISENO_JLC_ALTIUM.md`: `Potencia` (gap 0.3mm, ancho 1.5–3mm, preferido 2mm), `Motor` (ancho 0.8–2mm, preferido 1mm), `3.3V` (ancho 0.4–1mm, preferido 0.5mm).
+  - Pick & place confirma los componentes y posiciones documentados: U0 ESP32-DevKitC, U1/U2 DRV8825, U3 ROB-14450 (TB6612FNG), D1 SS54FSH, J1 bornera, J2 header 6 pines (JGA+encoder), P1/P2 headers 4 pines, R1–R4 10kΩ, C1 470µF, C2/C3 100µF, C4/C5 100nF.
+- Se actualizó `docs/CONTEXTO_ROBOT.md` (sección nueva "Proyecto Altium en el repo") y `CLAUDE.md` (árbol de estructura) para reflejar `altium_robot/`.
+
 ### 2026-11-30
 - La usuaria compró el módulo MPU6050 de reemplazo (ver entrada 2026-11-20, diagnóstico del módulo dañado). Pendiente: soldarlo a la placa del guante y volver a correr el escáner I2C / el sketch principal para confirmar que ya se detecta.
 

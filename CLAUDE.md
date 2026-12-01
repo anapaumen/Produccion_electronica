@@ -91,6 +91,7 @@ CLAUDE.md                 ← este archivo (instrucciones + contexto estable)
 CONTEXTO_RAPIDO.md        ← punto de entrada para una sesión nueva en otra computadora (2026-12-01)
 ESTADO_ACTUAL.md          ← fase actual, pendientes e historial (se actualiza cada sesión)
 kicad_guante/                                  ← proyecto KiCad de la PCB del guante (Guante.kicad_pro; production/ = Gerbers/BOM/CPL; cargado 2026-12-01 sin .history)
+altium_robot/                                  ← proyecto Altium de la PCB del robot (Motores.PrjPcb, Sheet1.SchDoc, PCB1.PcbDoc, Project Outputs/ = Gerbers/BOM/DRC; cargado 2026-12-01 sin History/ ni __Previews/). SchDoc/PcbDoc son binarios de Altium: no se pueden leer como texto, solo con Altium instalado; el BOM, pick&place y DRC sí son texto legible. Ver `docs/CONTEXTO_ROBOT.md`.
   LEEME_KICAD.md                                 ← requisitos: KiCad 10.0 + librería PCM_fab; cerrar KiCad antes de git; no editar el mismo archivo en 2 PCs a la vez
 firmware/                 ← copia de los sketches reales (2026-12-01); originales en Documents\Arduino\...
   mouseconadapparagarra/mouseconadapparagarra.ino   ← guante (emisor)

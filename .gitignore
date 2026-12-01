@@ -4,3 +4,10 @@
 *-backups/
 fp-info-cache
 *.kicad_prl
+
+# Historial local de versiones de Altium (puede pesar cientos de MB, se regenera solo)
+altium_robot/History/
+altium_robot/__Previews/
+*.PcbDoc.Zip
+*.PrjPcb.Zip
+*.BomDoc.Zip

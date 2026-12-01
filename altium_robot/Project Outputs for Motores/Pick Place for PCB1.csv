@@ -1,0 +1,31 @@
+Altium Designer Pick and Place Locations
+C:\Users\jorge\Documents\Tercer Semestre\PCB\Motores\Motores\Project Outputs for Motores\Pick Place for PCB1.csv
+
+========================================================================================================================
+File Design Information:
+
+Date:       25/10/26
+Time:       16:54
+Revision:   Not in VersionControl
+Variant:    No variations
+Units used: mm
+
+"Designator","Comment","Layer","Footprint","Center-X(mm)","Center-Y(mm)","Rotation","Description"
+"U1","DRV8825_STEPPER_MOTOR_DRIVER_CARRIER","TopLayer","IC_DRV8825_STEPPER_MOTOR_DRIVER_CARRIER","36.9570","37.7190","180","Stepper motor controler; IC: DRV8825; 1.5A; Uin mot: 8.2÷45V"
+"J2","SSW-106-02-T-S","TopLayer","SMTC-SSW-106-02-X-S","8.3820","88.5190","90","SQ Post Socket, Through-hole, Vertical, -55 to 105 degC, 2.54mm Pitch, 6-Pin, Female, RoHS"
+"U2","DRV8825_STEPPER_MOTOR_DRIVER_CARRIER","TopLayer","IC_DRV8825_STEPPER_MOTOR_DRIVER_CARRIER","37.2110","63.5000","180","Stepper motor controler; IC: DRV8825; 1.5A; Uin mot: 8.2÷45V"
+"R4","CRGCQ0805J10K","TopLayer","FP-CRGCQ0805-IPC_C","12.3190","77.2160","0","CRGCQ 0805 10K 5%"
+"R3","CRGCQ0805J10K","TopLayer","FP-CRGCQ0805-IPC_C","18.6690","77.0890","180","CRGCQ 0805 10K 5%"
+"R2","CRGCQ0805J10K","TopLayer","FP-CRGCQ0805-IPC_C","44.1960","22.6060","0","CRGCQ 0805 10K 5%"
+"D1","SS54FSH","TopLayer","SODFL4725X110N","7.2390","15.8750","270","5A, 40V, Schottky Rectifier"
+"C5","GRM21BR71H104KA01L","TopLayer","CAPC2013X135X45ML10T25","25.6540","51.5620","270","Chip Capacitor, 0.1 uF, +/- 10%, 50 V, -55 to 125 degC, 0805 (2012 Metric), RoHS, Tape and Reel"
+"C4","GRM21BR71H104KA01L","TopLayer","CAPC2013X135X45ML10T25","24.7650","24.8920","270","Chip Capacitor, 0.1 uF, +/- 10%, 50 V, -55 to 125 degC, 0805 (2012 Metric), RoHS, Tape and Reel"
+"C3","UCL1V101MNL1GS","TopLayer","NIC-UCL1V101MNL1GS_L","15.8750","50.5500","270","Aluminum Electrolytic Capacitor, 100 uF, 35 V, 20%, -55 to 105 degC, 2-Pin SMD, RoHS, Tape and Reel"
+"C2","UCL1V101MNL1GS","TopLayer","NIC-UCL1V101MNL1GS_L","16.5100","22.9910","270","Aluminum Electrolytic Capacitor, 100 uF, 35 V, 20%, -55 to 105 degC, 2-Pin SMD, RoHS, Tape and Reel"
+"U3","ROB-14450","TopLayer","MODULE_ROB-14450","37.3380","89.0270","0","TB6612FNG Motor Controller/Driver Power Management Evaluation Board"
+"U0","ESP32-DEVKITC","TopLayer","MODULE_ESP32-DEVKITC","68.4530","26.2890","0","Transceiver; 802.11 b/g/n (Wi-Fi, WiFi, WLAN), Bluetooth® Smart Ready 4.x Dual Mode"
+"R1","CRGCQ0805J10K","TopLayer","FP-CRGCQ0805-IPC_C","49.5300","90.2970","180","CRGCQ 0805 10K 5%"
+"P2","TSW-104-08-L-S","TopLayer","SMTC-TSW-104-08-X-S","8.3820","63.5000","90","0.025" SQ Post Header, Through-hole, Vertical, -55 to 125 degC, 2.54 mm Pitch, 4-Pin, Male, RoHS"
+"P1","SW-104-08-L-S","TopLayer","SMTC-TSW-104-08-X-S","8.0010","37.7190","90","0.025" SQ Post Header, Through-hole, Vertical, -55 to 125 degC, 2.54 mm Pitch, 4-Pin, Male, RoHS"
+"J1","1729128","TopLayer","PHOE-1729128-2_V","9.7790","7.2390","0","PCB Terminal Block, 13.5 A, 400 V, 2-Pin THD, RoHS, Bulk"
+"C1","UCL1V471MNL1GS","TopLayer","FP-UCL1V471MNL1GS-MFG","34.9250","7.4930","180","CAP ALUM 470UF 20% 35V SMD"
