@@ -13,7 +13,7 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 | 3. MPU | ✅ **Completa.** Botones y MPU funcionando juntos en la placa nueva del guante: se subió `mouseconadapparagarra.ino`, se probó el Air Mouse completo (cursor por giroscopio + clics) y **funciona** (2026-12-01) |
 | 4. ESP-NOW sin motores | ✅ Enlace verificado con mensajes de texto (0 % pérdida). Falta implementar el paquete binario de la guía |
 | 5. Motor DC aislado | ⏭ Cuando esté la placa |
-| 6–12 | Pendientes |
+| 6–12 | Pendientes. Adelanto: motores paso a paso Z (P1/U1) e Y (P2/U2) probados girando con VREF ajustado (2026-12-01, ver Historial) |
 
 ## Documentos vigentes (leer estos)
 

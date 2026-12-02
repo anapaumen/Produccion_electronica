@@ -64,3 +64,7 @@ Registro de lo que la usuaria dijo y de lo que se hizo. Mantener en este formato
 ## Cierre de sesión (PC de la usuaria)
 25. Usuaria: "listo, ya soldamos todo nuevo en una placa nueva y en continuidades todo en orden; seguiremos en la otra computadora, guarda cambios todo por ahorita aquí."
 26. Claude: actualizó `ESTADO_ACTUAL.md` (Historial 2026-12-01), `CONTEXTO_RAPIDO.md` y `docs/CONTEXTO_PENDIENTES.md`, y subió todo. **Estado:** placa nueva soldada, continuidad OK, sin energizar; ESP32 con `diagnostico_lineas_i2c` cargado. **Sigue:** voltajes con USB → escáner I2C → sketch del mouse → soldar R1/C2/pantalla.
+
+## 2026-12-02 — sincronización final (PC "jordi")
+27. Usuaria: "ahí quedamos por hoy, actualiza en donde se haya quedado el repo, actualiza el repo."
+28. Claude: `git pull` trajo 9 commits de la otra computadora (MPU en 0x68 en la placa nueva, Air Mouse completo funcionando, proyecto Altium en `altium_robot/`, motores Z e Y probados). Se actualizaron los resúmenes de fase en `CONTEXTO_RAPIDO.md` y `ESTADO_ACTUAL.md` y se subió. **Sigue:** garra (J2) y firmware de jog/cero/límites (robot); R1, C2, pantalla y flex (guante); paquete binario ESP-NOW; comprar MT3608 y C2.

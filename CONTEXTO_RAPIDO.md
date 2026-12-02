@@ -10,7 +10,7 @@ Guante con ESP32 que funciona como **Air Mouse BLE** (mueve el cursor con un gir
 | 2. Comunicación USB | ✅ Ambas cargan programa |
 | 3. MPU del guante | ✅ **Completa.** Air Mouse completo probado en la placa nueva: botones + MPU funcionando, cursor y clics OK (2026-12-01) |
 | 4. ESP-NOW | ✅ Enlace verificado (0% pérdida); falta el paquete binario |
-| 5+. Motores/garra | ⏭ Pendiente |
+| 5+. Motores/garra | 🔧 Motores paso a paso Z (P1/U1) e Y (P2/U2) probados girando (2026-12-01); falta la garra y el firmware de control |
 
 ## Qué leer según lo que necesites
 
@@ -23,6 +23,6 @@ Guante con ESP32 que funciona como **Air Mouse BLE** (mueve el cursor con un gir
 
 ## Dónde nos quedamos (2026-12-01)
 
-Se cargó el KiCad del guante al repo (`kicad_guante/`) y se revisó: sin errores. Con el MPU viejo, SDA/SCL leían LOW (bus I2C colgado); se encontró que al resoldar se habían levantado anillos de cobre y faltaba continuidad (probable causa de los MPU dañados: GND flotante). La usuaria **rearmó todo en una placa nueva**, confirmó el MPU en 0x68 con `i2c_scanner_guante.ino`, y luego subió `mouseconadapparagarra.ino`: **el Air Mouse completo funciona** (cursor por giroscopio + clics). **Fase 3 cerrada.** **Siguiente paso:** soldar R1 (47 kΩ), C2 (100 nF) y la pantalla (aún sin poner) y programar flex/pantalla. Detalle completo en `ESTADO_ACTUAL.md` (Historial 2026-12-01) y en `docs/chats/2026-12-01_sesion_jordi-pc.md`. Ojo: `ESP32_BLE_Mouse` necesita el parche de `firmware/NOTA_BLE_MOUSE_PARCHE.md`.
+Se cargó el KiCad del guante al repo (`kicad_guante/`) y se revisó: sin errores. Con el MPU viejo, SDA/SCL leían LOW (bus I2C colgado); se encontró que al resoldar se habían levantado anillos de cobre y faltaba continuidad (probable causa de los MPU dañados: GND flotante). La usuaria **rearmó todo en una placa nueva**, confirmó el MPU en 0x68 con `i2c_scanner_guante.ino`, y luego subió `mouseconadapparagarra.ino`: **el Air Mouse completo funciona** (cursor por giroscopio + clics). **Fase 3 cerrada.** En el robot se probaron con éxito los motores Z e Y (VREF ajustado) y se subió el proyecto Altium a `altium_robot/`. **Siguiente paso, robot:** garra (J2, cable armado por función con multímetro) y firmware de jog/cero/límites. **Siguiente paso, guante:** soldar R1 (47 kΩ), C2 (100 nF) y la pantalla (aún sin poner) y programar flex/pantalla. Detalle completo en `ESTADO_ACTUAL.md` (Historial 2026-12-01) y en `docs/chats/2026-12-01_sesion_jordi-pc.md`. Ojo: `ESP32_BLE_Mouse` necesita el parche de `firmware/NOTA_BLE_MOUSE_PARCHE.md`.
 
 > `CLAUDE.md` tiene instrucciones de sincronización con el repo de GitHub (pull al abrir, commit+push al terminar) y de registrar los chats en `docs/chats/` — síguelas siempre para que ambas computadoras vean el mismo estado.
