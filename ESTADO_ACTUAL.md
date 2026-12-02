@@ -242,6 +242,15 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 - **Resultado:** el motor **giró correctamente**, consumo de la fuente bajo (0.01–0.02A) durante el giro, sin calentamiento perceptible en el motor ni en el DRV8825. Primera prueba de motor del proyecto, exitosa.
 - **Sigue:** repetir el mismo proceso completo (continuidad de bobinas, VREF de U2, conexión a P2, prueba de giro) para **motor Y**. Después, la garra (J2) y el firmware de jog/cero/límites por software.
 
+### 2026-12-01 (segunda prueba de motor en la placa del robot — motor Y / P2 / U2)
+- Mismo proceso que con motor Z: pares de bobinas del segundo 17HS4401 identificados por continuidad (~1.5Ω por par), conectados a P2.
+- **VREF de U2** medido y ajustado con el trimpot del módulo: de fábrica a **~0.24V** (límite de corriente ≈0.48A), prácticamente igual al de U1.
+- A diferencia de Motor Z, el **EN de U2 no está conectado a la ESP32** (por diseño, el driver queda siempre habilitado). Al conectar el motor y energizar, se sintió la corriente de retención (eje "duro") de inmediato, con 0.08A de consumo — bajo y seguro, sin calentamiento en el motor ni en U2.
+- **Sketch de prueba creado:** `firmware/prueba_motor_y_p2/prueba_motor_y_p2.ino` (STEP=32, DIR=27, sin control de EN).
+- ⚠️ **Falla intermitente investigada:** al probar ambos motores en P1 (los dos giraron bien) y luego en P2, el motor no giraba las primeras veces en P2 (el Monitor Serie mostraba "Girando..." pero sin movimiento físico) y después sí funcionó. Se sospechó que el EN flotante de U2 pudiera leer un estado indefinido. Se probaron 4 ciclos de apagado/encendido completos después, y **giró las 4 veces sin falla** — esto apunta más a un conector de P2 mal asentado en ese momento (por el ir y venir de probar los dos motores) que a un problema eléctrico del EN flotante, aunque no se descarta del todo. **Queda pendiente, si vuelve a fallar de forma intermitente:** poner un jumper del pin EN de U2 a GND para fijarlo habilitado permanentemente.
+- **Resultado final:** Motor Y **giró correctamente, lento y parejo**, igual que Motor Z. Los dos motores paso a paso del robot quedan confirmados funcionando.
+- **Sigue:** la garra (J2 — cable armado por función con multímetro, VCC→pin5, GND→pin2, es crítico y aún no se ha tocado) y firmware más completo (jog manual en ambos sentidos, comando "fijar cero", límites por software).
+
 ### 2026-11-30
 - La usuaria compró el módulo MPU6050 de reemplazo (ver entrada 2026-11-20, diagnóstico del módulo dañado). Pendiente: soldarlo a la placa del guante y volver a correr el escáner I2C / el sketch principal para confirmar que ya se detecta.
 

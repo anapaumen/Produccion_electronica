@@ -15,7 +15,7 @@ No hay más compras pendientes: todo lo demás del robot y del guante está conf
 - [x] Subir `mouseconadapparagarra.ino` y probar botones + MPU juntos en la placa nueva — confirmado 2026-12-01: **Air Mouse completo funciona** (cursor por giroscopio + clics).
 - [ ] **Cable del JGA (crítico):** armar la carcasa 1×6 por función con multímetro — VCC → J2 pin 5, GND → J2 pin 2. Sin esto no se puede energizar el motorreductor con seguridad.
 - [ ] Probar el encoder del JGA a 3.3V.
-- [x] Medir continuidad de los pares de bobinas del 17HS4401 de **motor Z (P1/U1)** — confirmado 2026-12-01, pares identificados y conectados correctamente a P1. **Pendiente aún:** repetir para motor Y (P2/U2).
+- [x] Medir continuidad de los pares de bobinas de **ambos 17HS4401** (motor Z/P1/U1 y motor Y/P2/U2) — confirmado 2026-12-01, pares identificados y conectados correctamente. **Ambos motores probaron girar con éxito** (ver `docs/CONTEXTO_ROBOT.md`). Nota de fiabilidad pendiente de monitorear: EN de U2 flotando, posible jumper a GND si vuelve a fallar intermitente.
 - [ ] Confirmar con multímetro que la pata central de SW1 (guante) es la común.
 - [ ] Ajustar el MT3608 a 5.0V **antes** de conectarlo a J4, y revisar polaridad de J4. *(Bloqueado hasta comprar el MT3608.)*
 - [ ] Robot armado: revisar RSSI con `pruebareceptora` (≈ −60/−70 dBm, 0% pérdida esperado) — la placa no tiene recorte de cobre bajo la antena, por decisión de diseño, así que vale la pena confirmar que no afecta en la práctica.
@@ -43,6 +43,6 @@ Esa sección tiene varios ítems marcados `[ ]` (abiertos) que en realidad ya qu
 
 ## Siguiente acción más urgente
 
-**(Actualizado 2026-12-01, robot)** Motor Z (P1/U1) conectado y probado con éxito: VREF de U1 ajustado a ~0.257V (límite ~0.5A), motor identificado por pares de bobinas con multímetro, conectado a P1, y el sketch de prueba lo hizo girar con consumo bajo y sin calentamiento. Sigue: repetir todo el proceso (continuidad de bobinas, VREF de U2, conexión a P2, prueba de giro) para **motor Y**. Después: garra (J2, cable armado por función con multímetro — crítico) y firmware de jog/cero/límites.
+**(Actualizado 2026-12-01, robot)** Los dos motores paso a paso ya están conectados y probados con éxito: Motor Z (P1/U1, VREF ~0.257V) y Motor Y (P2/U2, VREF ~0.24V), ambos giran bien, bajo consumo, sin calentamiento. Sigue: la garra (J2, cable armado por función con multímetro — crítico, aún no se toca), y firmware más completo (jog manual en ambos sentidos, comando "fijar cero", límites por software, y resolver el posible EN flotando de U2 si vuelve a fallar intermitente).
 
 **(2026-12-01, guante)** El Air Mouse completo ya funciona en la placa nueva del guante (botones + MPU, cursor y clics). Fase 3 cerrada. Sigue: soldar R1 (47 kΩ), C2 (100 nF) y la pantalla (aún sin poner en la placa nueva) y programar flex/pantalla. Ver `ESTADO_ACTUAL.md` → Historial 2026-12-01.
