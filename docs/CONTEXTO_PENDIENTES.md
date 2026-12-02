@@ -15,7 +15,7 @@ No hay más compras pendientes: todo lo demás del robot y del guante está conf
 - [x] Subir `mouseconadapparagarra.ino` y probar botones + MPU juntos en la placa nueva — confirmado 2026-12-01: **Air Mouse completo funciona** (cursor por giroscopio + clics).
 - [ ] **Cable del JGA (crítico):** armar la carcasa 1×6 por función con multímetro — VCC → J2 pin 5, GND → J2 pin 2. Sin esto no se puede energizar el motorreductor con seguridad.
 - [ ] Probar el encoder del JGA a 3.3V.
-- [ ] Medir continuidad de los pares de bobinas de cada 17HS4401 (pines 1-2 y 3-4 de P1/P2, ~1.5 Ω esperados).
+- [x] Medir continuidad de los pares de bobinas del 17HS4401 de **motor Z (P1/U1)** — confirmado 2026-12-01, pares identificados y conectados correctamente a P1. **Pendiente aún:** repetir para motor Y (P2/U2).
 - [ ] Confirmar con multímetro que la pata central de SW1 (guante) es la común.
 - [ ] Ajustar el MT3608 a 5.0V **antes** de conectarlo a J4, y revisar polaridad de J4. *(Bloqueado hasta comprar el MT3608.)*
 - [ ] Robot armado: revisar RSSI con `pruebareceptora` (≈ −60/−70 dBm, 0% pérdida esperado) — la placa no tiene recorte de cobre bajo la antena, por decisión de diseño, así que vale la pena confirmar que no afecta en la práctica.
@@ -33,7 +33,7 @@ Ya resuelto (no repetir): continuidad de botones del guante (J5 pines 6-9) — c
 - [ ] **Guante:** lectura del sensor flex y manejo de la pantalla (ST7789). *Nota de contradicción: `ESTADO_ACTUAL.md` lista "corregir los pines de los botones" como pendiente en la sección Firmware, pero eso **ya está hecho** — los botones quedaron funcionando con los pines corregidos (IZQ 32, DER 33, RUEDA 25), confirmado el 2026-11-20. Solo falta flex y pantalla.*
 - [ ] **Robot:** confirmar pines de la garra (`G_AIN1 15`, `G_PWM 4`) en el sketch; el sentido de los motores de Z/Y puede haber quedado invertido por el cambio de P1/P2 — corregir DIR en firmware si aplica.
 - [ ] Sketch de prueba del motorreductor de la garra (abrir / cerrar / detener, PWM ≤ 60%, con tiempo máximo de actuación).
-- [ ] Sketch de prueba de cada motor paso a paso (jog manual, comando "fijar cero", límites por software ya que no hay finales de carrera).
+- [x] Sketch mínimo de prueba de giro para motor Z — `firmware/prueba_motor_z_p1/prueba_motor_z_p1.ino` (2026-12-01): habilita el driver, da 400 pasos lentos al escribir `g` en el Monitor Serie, y deshabilita el driver otra vez. **Probado en hardware real 2026-12-01: el motor giró, consumo bajo (0.01–0.02 A), sin calentamiento.** Pendiente: jog manual más completo (ambos sentidos, velocidad variable), comando "fijar cero", límites por software, y repetir para motor Y (P2/U2).
 - [ ] Selector de modo MOUSE/ROBOT: falta implementarlo, SW5 (IO26) es el candidato.
 - [ ] ESP-NOW: implementar el paquete binario definido en la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`) — hoy el enlace solo se probó con mensajes de texto (0% pérdida).
 
@@ -43,4 +43,6 @@ Esa sección tiene varios ítems marcados `[ ]` (abiertos) que en realidad ya qu
 
 ## Siguiente acción más urgente
 
-**(Actualizado 2026-12-01)** El Air Mouse completo ya funciona en la placa nueva del guante (botones + MPU, cursor y clics). Fase 3 cerrada. Sigue: soldar R1 (47 kΩ), C2 (100 nF) y la pantalla (aún sin poner en la placa nueva) y programar flex/pantalla. Ver `ESTADO_ACTUAL.md` → Historial 2026-12-01.
+**(Actualizado 2026-12-01, robot)** Motor Z (P1/U1) conectado y probado con éxito: VREF de U1 ajustado a ~0.257V (límite ~0.5A), motor identificado por pares de bobinas con multímetro, conectado a P1, y el sketch de prueba lo hizo girar con consumo bajo y sin calentamiento. Sigue: repetir todo el proceso (continuidad de bobinas, VREF de U2, conexión a P2, prueba de giro) para **motor Y**. Después: garra (J2, cable armado por función con multímetro — crítico) y firmware de jog/cero/límites.
+
+**(2026-12-01, guante)** El Air Mouse completo ya funciona en la placa nueva del guante (botones + MPU, cursor y clics). Fase 3 cerrada. Sigue: soldar R1 (47 kΩ), C2 (100 nF) y la pantalla (aún sin poner en la placa nueva) y programar flex/pantalla. Ver `ESTADO_ACTUAL.md` → Historial 2026-12-01.

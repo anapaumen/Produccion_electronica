@@ -42,17 +42,22 @@ Esto es **anterior** al intercambio de IO15/IO4 confirmado el 2026-10-24 (ver `C
 - **JLC coloca:** D1 (C552915), R1–R4 (C17414), C4/C5 (C28233, 100nF 0805).
 - **A mano (la usuaria):** C1 (470µF Ø10×13.5, ya lo tienen), C2/C3 (100µF Ø8, ya los tienen), J1 (bornera 2 pines ×2, ya la encontraron), J2, P1, P2, U0 (ESP32), U1/U2 (DRV8825 ×2), U3 (TB6612/ROB-14450).
 
-## Estado actual (2026-11-30)
+## Estado actual (2026-12-01)
 
 - Placa del robot **recibida y completamente armada** (2026-11-20).
 - Pendiente de compra: ninguno para el robot (todo confirmado comprado/en almacén).
+- **✅ Motor Z (P1/U1) conectado y probado con éxito (2026-12-01):**
+  - Fuente de banco (GW Instek GPE-3323) en modo Independent, CH1 a 12.0V con límite de corriente 1.0A, conectada a J1 (pin1=12V+, pin2=GND) — en un intento inicial se invirtió la polaridad por error y **D1 bloqueó el paso de corriente (0A), confirmando en la práctica que la protección contra polaridad invertida funciona**; sin daño, se corrigió y se continuó.
+  - Pares de bobinas del motor identificados por continuidad con multímetro (~1.5Ω por par) y conectados a P1 (conector con carcasa de pines hembra, ya agrupados por pares de fábrica — no importa qué par va en pines 1-2 vs 3-4, es simétrico).
+  - VREF de U1 medido y ajustado con el trimpot del módulo DRV8825: de ~1.657V (fábrica) a **~0.257V** (límite de corriente ≈0.5A, valor bajo de arranque a propósito).
+  - Sketch de prueba `firmware/prueba_motor_z_p1/prueba_motor_z_p1.ino` (STEP=26, DIR=25, EN=33): habilita el driver, da 400 pasos lentos al mandar `g` por Monitor Serie, y lo deshabilita otra vez. **Probado: el motor giró, consumo bajo (0.01–0.02A), sin calentamiento.**
 - **Pendientes físicos ("al armar"), aún sin hacer:**
-  - Medir pares de bobinas de cada 17HS4401 (pines 1-2 y 3-4 de P1/P2, ~1.5 Ω).
+  - Repetir todo el proceso de motor Z para **motor Y (P2/U2)**: continuidad de bobinas, VREF de U2, conexión a P2, prueba de giro.
   - Probar el encoder del JGA a 3.3V (algunos encoders Hall piden ≥4.5V — confirmar en protoboard).
   - Revisar el RSSI con `pruebareceptora.ino` (≈ −60/−70 dBm, 0% pérdida) — la placa no tiene recorte de cobre bajo la antena.
   - Medir corriente de la garra trabada (12V, fuente limitada, <1s) — dato aún sin confirmar.
   - Confirmar si el brazo (eje Y) cae al desenergizarse y si hace falta una solución mecánica.
-- **Firmware pendiente para el robot** (después de las pruebas físicas): pines de garra `G_AIN1 15`, `G_PWM 4` en el sketch; posible inversión de DIR por el cambio de P1/P2; sketch de prueba del motorreductor (abrir/cerrar/detener, PWM ≤60%, tiempo máximo); sketch de jog + "fijar cero" + límites por software para los steppers.
+- **Firmware pendiente para el robot** (después de las pruebas físicas): pines de garra `G_AIN1 15`, `G_PWM 4` en el sketch; posible inversión de DIR por el cambio de P1/P2; sketch de prueba del motorreductor (abrir/cerrar/detener, PWM ≤60%, tiempo máximo); jog manual más completo (ambos sentidos, velocidad variable) + "fijar cero" + límites por software para los steppers.
 
 ## Proyecto Altium en el repo (`altium_robot/`, cargado 2026-12-01)
 

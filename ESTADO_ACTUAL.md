@@ -232,6 +232,16 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
   - Pick & place confirma los componentes y posiciones documentados: U0 ESP32-DevKitC, U1/U2 DRV8825, U3 ROB-14450 (TB6612FNG), D1 SS54FSH, J1 bornera, J2 header 6 pines (JGA+encoder), P1/P2 headers 4 pines, R1–R4 10kΩ, C1 470µF, C2/C3 100µF, C4/C5 100nF.
 - Se actualizó `docs/CONTEXTO_ROBOT.md` (sección nueva "Proyecto Altium en el repo") y `CLAUDE.md` (árbol de estructura) para reflejar `altium_robot/`.
 
+### 2026-12-01 (primera prueba de motor en la placa del robot — motor Z / P1 / U1)
+- La usuaria ya tenía la placa del robot completamente soldada, solo faltaba conectar los motores. Se guio paso a paso la primera prueba de un actuador, empezando con baja potencia (regla de seguridad del proyecto).
+- **Fuente de banco:** GW Instek GPE-3323, modo **Independent** confirmado, CH1 a 12.0V con límite de corriente 1.0A. Conectada a J1 (pin1=`12V`+, pin2=`GND`−, confirmado contra `esquematico/CONEXIONES_VERSION_FINAL_2026-10-24.md`).
+- **Incidente sin daño:** en un primer intento se conectó la polaridad invertida en J1. La fuente marcó 0A — el diodo D1 (protección contra polaridad invertida, en serie entre J1 pin1 y la red `12V VM`) bloqueó el paso de corriente como está diseñado. Se corrigió la polaridad y se continuó sin problema. Confirma en la práctica que la protección de D1 funciona.
+- **Identificación de bobinas:** los 4 cables del motor 17HS4401 (ya terminados en conector con carcasa de pines hembra, agrupados por pares de fábrica) se identificaron por continuidad con multímetro (~1.5Ω por par, sin continuidad entre pares). Se conectó a P1; no importa qué par va en pines 1-2 vs 3-4 (es simétrico, a lo más invierte el sentido de giro, corregible después en firmware).
+- **Ajuste de VREF (U1):** con la ESP32 alimentada por USB (necesario porque el riel de 3.3V que usa el divisor del VREF sale de la propia ESP32, no de los 12V) y los 12V puestos, se midió VREF en el trimpot de U1: **1.657V de fábrica → ajustado a ~0.257V** (límite de corriente ≈0.5A, valor bajo de arranque). Nota de proceso: hubo una lectura inicial confusa porque el multímetro estaba en modo Amperios en vez de Voltios DC; se corrigió sin daño (la fuente limita a 1A).
+- **Sketch de prueba creado:** `firmware/prueba_motor_z_p1/prueba_motor_z_p1.ino` — pines STEP=26, DIR=25, EN=33 (activo en bajo). Arranca con el driver deshabilitado; al mandar `g` por Monitor Serie (115200 baud) habilita el driver, da 400 pasos lentos (2ms entre pasos) y lo deshabilita de nuevo.
+- **Resultado:** el motor **giró correctamente**, consumo de la fuente bajo (0.01–0.02A) durante el giro, sin calentamiento perceptible en el motor ni en el DRV8825. Primera prueba de motor del proyecto, exitosa.
+- **Sigue:** repetir el mismo proceso completo (continuidad de bobinas, VREF de U2, conexión a P2, prueba de giro) para **motor Y**. Después, la garra (J2) y el firmware de jog/cero/límites por software.
+
 ### 2026-11-30
 - La usuaria compró el módulo MPU6050 de reemplazo (ver entrada 2026-11-20, diagnóstico del módulo dañado). Pendiente: soldarlo a la placa del guante y volver a correr el escáner I2C / el sketch principal para confirmar que ya se detecta.
 
