@@ -52,7 +52,8 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 **Compras / posesión — confirmado por la usuaria (2026-11-16): ya tiene todo lo siguiente**
 - [x] Robot: J2 (header hembra 1×6, JGA+encoder).
 - [x] Robot: P1, P2 (headers macho 1×4, a los DRV8825).
-- [x] Robot: módulos DRV8825 ×2 (U1/U2) y módulo TB6612/ROB-14450 (U3).
+- [x] Robot: módulos DRV8825 ×2 (U1/U2).
+- [ ] **Robot: módulo TB6612FNG/ROB-14450 (U3) — CORRECCIÓN 2026-12-03: no se tiene, lo que se compró de más fue un A4988. Pendiente de compra real.**
 - [x] Guante: LiPo 1S (celda).
 - [x] Guante: J1 (conector pantalla), J2 (conector MPU), J3 (flex), J4 (batería/switch), J5/J6 (headers ESP32).
 - [x] Guante: SW1 (interruptor de encendido).
@@ -196,7 +197,8 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 
 ### 2026-12-03 (hallazgo crítico: módulo equivocado en U3)
 - **Antes de energizar la garra, se encontró que U3 tiene un A4988 (driver de paso a paso) en vez del TB6612FNG/ROB-14450** que requiere el motorreductor DC del JGA. Confirmado con foto: U1 y U2 sí tienen sus DRV8825 correctos; solo U3 está mal. El A4988 se controla por STEP/DIR para dos bobinas de stepper, incompatible con el esquema AIN1/AIN2/PWM que necesita el JGA — **no se puede energizar así**, riesgo de dañar el módulo, el motor o la ESP32.
-- La compra del TB6612/ROB-14450 para U3 se había confirmado el 2026-11-16 (junto con los DRV8825 ×2). **Pendiente crítico: localizar ese módulo y cambiarlo por el A4988 que está puesto en U3 antes de continuar con cualquier prueba de la garra.** El sketch `prueba_motor_garra.ino` queda listo pero sin probar hasta que esto se resuelva.
+- **Corrección a la entrada del 2026-11-16:** ahí se dio por confirmado que ya se tenía el TB6612/ROB-14450 junto con los DRV8825 ×2. **Era un error: la usuaria confirma el 2026-12-03 que no lo tiene — lo que compró de más fue un A4988.** El módulo TB6612FNG/ROB-14450 para U3 sigue pendiente de compra.
+- **Pendiente crítico:** comprar el módulo (idealmente el ROB-14450 exacto, que encaja directo en el socket de U3; si no se consigue, cualquier módulo con chip TB6612FNG sirve cableado con jumpers al socket de U3 usando el pinout de `CONEXIONES_VERSION_FINAL_2026-10-24.md` sección U3: pin1 VM, pin2 VCC, pin3/8/9 GND, pin4 AO1→J2 pin6/M1, pin5 AO2→J2 pin1/M2, pin13 STBY, pin14 AI1/IO15, pin15 AI2/IO2, pin16 PWMA/IO4). Mientras tanto, **dejar el socket de U3 vacío** (sin el A4988) para evitar energizarlo por error. El sketch `prueba_motor_garra.ino` queda listo pero sin probar hasta tener el módulo correcto.
 
 ### 2026-12-03
 - **Encoder del JGA confirmado funcionando**: con `prueba_encoder_garra.ino`, A y B alternan entre 0 y 1 al girar el eje a mano, pulsos subiendo en ambos canales. Una corrupción puntual del Monitor Serie (caracteres basura) se debió a mover el cable USB con una pinza mientras se giraba el eje; al repetir la prueba sin mover el cable no volvió a pasar — no es un problema de hardware.
