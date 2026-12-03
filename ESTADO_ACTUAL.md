@@ -193,6 +193,9 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 
 ## Historial
 
+### 2026-12-02
+- La usuaria volvió a verificar los motores Z e Y: Y funcionó bien, luego Z no giró, y al regresar a probar Y tampoco. Sin nada raro en la fuente (12.0V, ~0A en reposo, modo CV) ni señales de daño (sin calor/ruido/olor) — descartado problema eléctrico. **Causa real: al alternar las pruebas no se volvió a subir el sketch correspondiente** (`prueba_motor_z_p1.ino` vs `prueba_motor_y_p2.ino`, pines distintos); el ESP32 se quedó con el sketch de un motor mientras se probaba el conector del otro. Confirmado y resuelto por la usuaria: subiendo el sketch correcto, **ambos motores vuelven a girar bien**. No hay hallazgo de hardware nuevo; queda como nota para no repetir la confusión.
+
 ### 2026-12-01
 - Se migra el proyecto a un repo de GitHub (`anapaumen/Produccion_electronica`, público) para seguirlo desde otra computadora. 5 agentes en paralelo auditaron y documentaron el proyecto completo: se crearon `docs/CONTEXTO_ROBOT.md`, `docs/CONTEXTO_GUANTE.md`, `docs/CONTEXTO_FIRMWARE.md`, `docs/CONTEXTO_PENDIENTES.md` y `CONTEXTO_RAPIDO.md` (punto de entrada para una sesión nueva).
 - La auditoría encontró y se corrigieron 3 inconsistencias reales en este archivo:
