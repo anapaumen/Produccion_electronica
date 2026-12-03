@@ -10,7 +10,8 @@
 //   DER = accion positiva del actuador seleccionado (adelante / abrir)
 //
 // Control por teclado (igual que control_tres_actuadores.ino):
-//   1=Z adelante  2=Z atras  3=Y adelante  4=Y atras
+//   1=Z adelante  2=Z atras  
+//   3=Y adelante  4=Y atras
 //   5=Garra abrir 6=Garra cerrar  0=Garra detener
 //
 // Advertencia: mueve un actuador a la vez (desde el guante o el teclado) y
@@ -42,7 +43,7 @@ const int G_AIN1 = 15;
 const int G_AIN2 = 2;
 const int G_PWM  = 4;
 const int G_PWM_DUTY = 153;              // 60% de 255
-const unsigned long G_MAX_RUN_MS = 1500;
+const unsigned long G_MAX_RUN_MS = 400;  // recorrido corto por pulso; repetir el boton para mas
 
 unsigned long garraInicio = 0;
 bool garraMoviendo = false;
