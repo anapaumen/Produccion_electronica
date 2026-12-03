@@ -62,7 +62,8 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 - [x] Ambos ESP32 (robot y guante).
 
 **Al armar**
-- [ ] **Cable del JGA (crítico):** armar la carcasa 1×6 por función con el multímetro: **VCC → J2 pin 5, GND → J2 pin 2**.
+- [ ] **CRÍTICO: cambiar el módulo de U3** — tiene un A4988 (debe ser TB6612FNG/ROB-14450). No energizar la garra hasta corregirlo (ver Historial 2026-12-03).
+- [x] Cable del JGA: carcasa armada por función con el multímetro, GND (pin 2) y VCC (pin 5) verificados por continuidad con todo desenergizado. M1/M2 sin verificar (no crítico).
 - [ ] Probar el encoder a 3.3 V.
 - [ ] Pares de bobinas de cada 17HS4401 (pines 1-2 y 3-4 de P1/P2, ~1.5 Ω).
 - [x] Guante: con el multímetro en continuidad, GND contra los pines 6, 7, 8 y 9 de J5. No debe pitar sin presionar y sí presionando el botón. Hacerlo **antes** de poner la ESP32. (confirmado 2026-11-20: botones funcionan)
@@ -192,6 +193,10 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 - **Sketch actual (verificado contra el código el 2026-12-01): `ENVIAR_CLICS = true`** (ya no es `false`; el dato anterior estaba desactualizado). Los clics del mouse están habilitados, no solo el movimiento del cursor. Pendiente: confirmar si sigue el problema de que el cursor se movía más lento al agregar ESP-NOW.
 
 ## Historial
+
+### 2026-12-03 (hallazgo crítico: módulo equivocado en U3)
+- **Antes de energizar la garra, se encontró que U3 tiene un A4988 (driver de paso a paso) en vez del TB6612FNG/ROB-14450** que requiere el motorreductor DC del JGA. Confirmado con foto: U1 y U2 sí tienen sus DRV8825 correctos; solo U3 está mal. El A4988 se controla por STEP/DIR para dos bobinas de stepper, incompatible con el esquema AIN1/AIN2/PWM que necesita el JGA — **no se puede energizar así**, riesgo de dañar el módulo, el motor o la ESP32.
+- La compra del TB6612/ROB-14450 para U3 se había confirmado el 2026-11-16 (junto con los DRV8825 ×2). **Pendiente crítico: localizar ese módulo y cambiarlo por el A4988 que está puesto en U3 antes de continuar con cualquier prueba de la garra.** El sketch `prueba_motor_garra.ino` queda listo pero sin probar hasta que esto se resuelva.
 
 ### 2026-12-03
 - **Encoder del JGA confirmado funcionando**: con `prueba_encoder_garra.ino`, A y B alternan entre 0 y 1 al girar el eje a mano, pulsos subiendo en ambos canales. Una corrupción puntual del Monitor Serie (caracteres basura) se debió a mover el cable USB con una pinza mientras se giraba el eje; al repetir la prueba sin mover el cable no volvió a pasar — no es un problema de hardware.
