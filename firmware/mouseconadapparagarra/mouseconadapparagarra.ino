@@ -63,6 +63,16 @@ unsigned long cambiosPin[3] = {0, 0, 0};
 unsigned long ultimoResumen = 0;
 const unsigned long INTERVALO_RESUMEN = 1000;
 
+// Comando binario al robot: se manda un paquete corto al presionar un boton
+// (ademas del mensaje de texto periodico que ya existia, sin tocarlo).
+// boton: 1=IZQ, 2=DER, 3=MED (ver enviarComandoRobot).
+struct ComandoRobot {
+  uint32_t secuencia;
+  uint8_t boton;
+};
+uint32_t secuenciaComando = 0;
+void enviarComandoRobot(uint8_t boton);  // definida mas abajo, despues de espNowListo
+
 void revisarPines(unsigned long ahora) {
   for (int i = 0; i < 3; i++) {
     int lectura = digitalRead(PINES_BOTON[i]);
@@ -71,6 +81,9 @@ void revisarPines(unsigned long ahora) {
       cambiosPin[i]++;
       Serial.printf("[%lu ms] %s (pin %d) -> %s\n", ahora, NOMBRES_BOTON[i],
                     PINES_BOTON[i], lectura == LOW ? "PRESIONADO" : "suelto");
+      if (lectura == LOW) {
+        enviarComandoRobot(i + 1);  // 1=IZQ, 2=DER, 3=MED
+      }
     }
   }
 
@@ -122,6 +135,14 @@ bool espNowListo = false;
 
 unsigned long ultimoEnvio = 0;
 const unsigned long INTERVALO_ENVIO = 200;
+
+void enviarComandoRobot(uint8_t boton) {
+  if (!espNowListo) return;
+  ComandoRobot cmd;
+  cmd.secuencia = ++secuenciaComando;
+  cmd.boton = boton;
+  esp_now_send(direccionReceptora, reinterpret_cast<const uint8_t *>(&cmd), sizeof(cmd));
+}
 
 void alEnviar(const esp_now_send_info_t *info, esp_now_send_status_t estado) {
   if (estado == ESP_NOW_SEND_SUCCESS) {

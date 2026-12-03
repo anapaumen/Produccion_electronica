@@ -195,6 +195,13 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 
 ## Historial
 
+### 2026-12-03 (guante controla el robot por ESP-NOW — sin probar todavía)
+- Objetivo: demo en vivo del guante controlando los 3 actuadores de forma inalámbrica (ESP-NOW), para entrega en pocas horas.
+- **Cambio en `mouseconadapparagarra.ino`** (guante, también copiado a `firmware/`): se agregó una estructura `ComandoRobot` (secuencia + botón) que se manda por ESP-NOW cada vez que se presiona un botón (flanco de bajada), además del mensaje de texto de diagnóstico que ya existía (no se tocó nada de BLE/MPU/mouse). `boton`: 1=IZQ, 2=DER, 3=MED.
+- **Nuevo `firmware/control_robot_esp_now/control_robot_esp_now.ino`** (robot, y copia en `Documents\Arduino\`): combina la recepción ESP-NOW de `pruebareceptora.ino` con la lógica ya probada de mover Z, Y y la garra (de `control_tres_actuadores.ino`). Control desde el guante: **MED** cambia el actuador seleccionado (Z→Y→Garra→Z...), **IZQ**=acción negativa (atrás/cerrar), **DER**=acción positiva (adelante/abrir). También acepta los mismos comandos por teclado (1-6, 0) que `control_tres_actuadores.ino`, para poder probar sin el guante.
+- **Pendiente crítico: nada de esto se ha probado todavía.** Falta: 1) subir `control_robot_esp_now.ino` al robot y confirmar por teclado que el movimiento sigue bien (sin romper nada al fusionar los sketches); 2) subir el `mouseconadapparagarra.ino` actualizado al guante; 3) probar end-to-end con ambas placas encendidas (USB primero, luego 12V en el robot) y confirmar que los botones del guante mueven el actuador correcto.
+- Nota: los botones del guante ahora también disparan movimiento del robot (no solo clics de mouse) en cuanto el robot esté encendido y en rango — no se implementó un interruptor de modo (SW5) por falta de tiempo; mantener el robot apagado si se usa el guante solo como mouse.
+
 ### 2026-12-03 (sketch combinado de los 3 actuadores)
 - Se crea `firmware/control_tres_actuadores/control_tres_actuadores.ino` (y copia en `Documents\Arduino\control_tres_actuadores\`): junta la lógica ya probada de `prueba_motor_z_p1.ino`, `prueba_motor_y_p2.ino` y `prueba_motor_garra.ino` en un solo sketch, sin cambiar pines ni lógica de seguridad. Comandos por Monitor Serie: `1`/`2` Z adelante/atrás, `3`/`4` Y adelante/atrás, `5`/`6` garra abrir/cerrar, `0` detener garra. Advertencia en el propio sketch: mover un actuador a la vez, porque los pasos de Z/Y son bloqueantes (~1.6 s) y pueden retrasar el tope de 1.5 s de la garra si se traslapan comandos.
 
