@@ -195,6 +195,9 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 
 ## Historial
 
+### 2026-12-03 (sketch combinado de los 3 actuadores)
+- Se crea `firmware/control_tres_actuadores/control_tres_actuadores.ino` (y copia en `Documents\Arduino\control_tres_actuadores\`): junta la lógica ya probada de `prueba_motor_z_p1.ino`, `prueba_motor_y_p2.ino` y `prueba_motor_garra.ino` en un solo sketch, sin cambiar pines ni lógica de seguridad. Comandos por Monitor Serie: `1`/`2` Z adelante/atrás, `3`/`4` Y adelante/atrás, `5`/`6` garra abrir/cerrar, `0` detener garra. Advertencia en el propio sketch: mover un actuador a la vez, porque los pasos de Z/Y son bloqueantes (~1.6 s) y pueden retrasar el tope de 1.5 s de la garra si se traslapan comandos.
+
 ### 2026-12-03 (garra funcionando — TB6612FNG en U3)
 - Resuelto el hallazgo de abajo: la usuaria tenía un TB6612FNG de repuesto (y un L298N como respaldo). Revisado sin daño visible ni corto (VM-GND y VCC-GND sin continuidad), orientación del pin 1 verificada contra la huella de U3 en Altium (`altium_robot/`, abierto en Altium Designer Viewer), y colocado en el socket de U3 en lugar del A4988.
 - Prueba con fuente **Keithley 2231A-30-3** (no la GW Instek usada con Z/Y): CH1 a 12V con límite de corriente 0.3 A, configurado por teclado (V-Set/I-Set), sin necesidad de cortocircuitar nada (a diferencia de la GW Instek). Orden de encendido: USB primero, 12V después.
