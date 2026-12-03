@@ -1,3 +1,4 @@
+// nutella
 // Robot: recibe comandos del guante por ESP-NOW y mueve Z, Y y la garra.
 // Junta la logica ya probada de prueba_motor_z_p1.ino, prueba_motor_y_p2.ino,
 // prueba_motor_garra.ino y la recepcion ESP-NOW de pruebareceptora.ino.
