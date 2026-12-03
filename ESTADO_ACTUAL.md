@@ -193,6 +193,10 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 
 ## Historial
 
+### 2026-12-02 (sketch de diagnóstico del encoder)
+- **Cable del JGA armado y verificado**: GND confirmado por continuidad (pin 2 de la carcasa nueva contra un GND conocido de la placa) y sin corto entre VCC y GND. M1/M2 y A/B quedan pendientes de verificar (no críticos: si quedan invertidos solo cambia el sentido de giro o de conteo, corregible en firmware).
+- Se crea `firmware/prueba_encoder_garra/prueba_encoder_garra.ino` (y copia en `Documents\Arduino\prueba_encoder_garra\`): lee A (IO34) y B (IO35) como `INPUT` (sin pull-up interno, la placa ya trae R3/R4 a 3.3V) y reporta cada cambio y un contador de pulsos por Monitor Serie (115200 baud). Pendiente: la usuaria lo compila/sube desde Arduino IDE, alimenta la placa solo con USB (sin 12V) y gira el eje del motorreductor a mano para confirmar que A y B alternan.
+
 ### 2026-12-02 (identificación del cable del JGA para J2)
 - Al armar el cable del JGA (motor con encoder, conector de fábrica hacia el motor con hilos sueltos del lado de J2 — datasheet: 1 M1, 2 GND, 3 C1/A, 4 C2/B, 5 VCC, 6 M2; coincide con la serigrafía de J2 en la PCB: 1 M2, 2 GND, 3 B, 4 A, 5 3V3, 6 M1, sin inconsistencias), al medir continuidad con el cable puesto en J2 y en el motor **se detectó un pitido franco de continuidad entre A, B y GND**. Causa real: **la ESP32 estaba energizada por USB durante la medición** (no estaba desenergizada la placa); al desconectar el USB la continuidad desapareció. No es un corto ni un defecto de la PCB ni del encoder — fue la medición invalidada por tener la placa activa (el multímetro detecta caminos falsos a través de R3/R4 y la ESP32 corriendo). **Lección:** cualquier prueba de continuidad en esta placa se hace con USB y 12V totalmente desconectados. Pendiente: repetir la identificación del cable ya desenergizada y crimpar la carcasa nueva para J2 (orden: 1 M2, 2 GND, 3 C2/B, 4 C1/A, 5 VCC, 6 M1).
 
