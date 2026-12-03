@@ -4,10 +4,9 @@
 // Tambien acepta los mismos comandos por teclado (Monitor Serie) que
 // control_tres_actuadores.ino, para poder probar sin el guante.
 //
-// Control desde el guante (botones IZQ/DER/MED):
-//   MED = cambia el actuador seleccionado: Z -> Y -> Garra -> Z ...
-//   IZQ = accion negativa del actuador seleccionado (atras / cerrar)
-//   DER = accion positiva del actuador seleccionado (adelante / abrir)
+// Control desde el guante (SW5 en modo 2 = Garra; boton IZQ/DER/MED):
+//   IZQ = cerrar garra   DER = abrir garra   MED = detener garra
+//   (en modo 1 del guante -Air Mouse- no se manda nada al robot)
 //
 // Control por teclado (igual que control_tres_actuadores.ino):
 //   1=Z adelante  2=Z atras  
@@ -47,10 +46,6 @@ const unsigned long G_MAX_RUN_MS = 400;  // recorrido corto por pulso; repetir e
 
 unsigned long garraInicio = 0;
 bool garraMoviendo = false;
-
-// 0=Z, 1=Y, 2=Garra
-int actuadorSeleccionado = 0;
-const char *NOMBRES_ACT[3] = {"Z", "Y", "GARRA"};
 
 // --- Paquete que manda el guante al presionar un boton ---
 // boton: 1=IZQ, 2=DER, 3=MED
@@ -130,20 +125,10 @@ void procesarComandoGuante(const ComandoRobot &cmd) {
   if (cmd.secuencia == ultimaSecuenciaComando) return;  // evita repetir si llega duplicado
   ultimaSecuenciaComando = cmd.secuencia;
 
-  if (cmd.boton == 3) {
-    actuadorSeleccionado = (actuadorSeleccionado + 1) % 3;
-    Serial.printf("Actuador seleccionado: %s\n", NOMBRES_ACT[actuadorSeleccionado]);
-    return;
-  }
-
-  bool positivo = (cmd.boton == 2);
-  if (cmd.boton != 1 && cmd.boton != 2) return;
-
-  switch (actuadorSeleccionado) {
-    case 0: moverZ(positivo); break;
-    case 1: moverY(positivo); break;
-    case 2: garraMover(positivo); break;
-  }
+  // El guante solo manda esto en su modo 2 (Garra): IZQ=cerrar, DER=abrir, MED=detener.
+  if (cmd.boton == 1) garraMover(false);
+  else if (cmd.boton == 2) garraMover(true);
+  else if (cmd.boton == 3) garraDetener();
 }
 
 void procesarComandoTeclado(char c) {
@@ -193,7 +178,7 @@ void setup() {
   Serial.println(WiFi.macAddress());
   Serial.println("Canal: 1");
   Serial.println("Robot listo. Esperando al guante...");
-  Serial.println("Guante: MED cambia actuador (Z->Y->Garra), IZQ=-, DER=+");
+  Serial.println("Guante (modo 2, Garra): IZQ=cerrar DER=abrir MED=detener");
   Serial.println("Teclado: 1/2=Z 3/4=Y 5/6=Garra 0=detener garra");
 }
 

@@ -7,6 +7,15 @@
 #define LEFTBUTTON 32
 #define RIGHTBUTTON 33
 #define MIDDLEBUTTON 25
+#define PIN_MODO 26  // SW5: selector Mouse/Garra
+
+// Modo 1 = Air Mouse (botones y cursor normales, nada se manda al robot).
+// Modo 2 = control de la garra (botones NO mueven el mouse; IZQ=cerrar,
+// DER=abrir, MED=detener, se mandan por ESP-NOW al robot).
+// Supuesto de cableado: SW5 con pull-up interno, reposo=HIGH=modo 1,
+// presionado/cerrado a GND=LOW=modo 2. Si queda al reves, solo invertir
+// la comparacion de abajo.
+int modoActual = 1;
 
 Adafruit_MPU6050 mpu;
 BleMouse bleMouse;
@@ -81,8 +90,8 @@ void revisarPines(unsigned long ahora) {
       cambiosPin[i]++;
       Serial.printf("[%lu ms] %s (pin %d) -> %s\n", ahora, NOMBRES_BOTON[i],
                     PINES_BOTON[i], lectura == LOW ? "PRESIONADO" : "suelto");
-      if (lectura == LOW) {
-        enviarComandoRobot(i + 1);  // 1=IZQ, 2=DER, 3=MED
+      if (lectura == LOW && modoActual == 2) {
+        enviarComandoRobot(i + 1);  // 1=IZQ, 2=DER, 3=MED (solo en modo Garra)
       }
     }
   }
@@ -158,6 +167,7 @@ void setup() {
   pinMode(LEFTBUTTON, INPUT_PULLUP);
   pinMode(RIGHTBUTTON, INPUT_PULLUP);
   pinMode(MIDDLEBUTTON, INPUT_PULLUP);
+  pinMode(PIN_MODO, INPUT_PULLUP);
 
   if (mpu.begin()) {
     mpuListo = true;
@@ -204,6 +214,13 @@ bleMouse.begin();
 void loop() {
   unsigned long ahora = millis();
   bool conectado = bleMouse.isConnected();
+
+  int modoNuevo = (digitalRead(PIN_MODO) == LOW) ? 2 : 1;
+  if (modoNuevo != modoActual) {
+    modoActual = modoNuevo;
+    Serial.println(modoActual == 2 ? "Modo: GARRA (botones controlan la garra)"
+                                    : "Modo: MOUSE (botones normales)");
+  }
 
   revisarPines(ahora);
 
@@ -299,8 +316,8 @@ if (espNowListo &&
   }
 }
 
-    // Solo enviar movimiento al mouse si está conectado.
-    if (conectado) {
+    // Solo enviar movimiento al mouse si está conectado y en modo Mouse.
+    if (conectado && modoActual == 1) {
       acumuladoX += giroZ * -SPEED;
       acumuladoY += giroX * -SPEED;
 
@@ -320,8 +337,8 @@ if (espNowListo &&
     }
   }
 
-  // Atender botones sin detener la lectura del sensor.
-  if (conectado && ENVIAR_CLICS) {
+  // Atender botones sin detener la lectura del sensor (solo en modo Mouse).
+  if (conectado && ENVIAR_CLICS && modoActual == 1) {
     // Cada botón sigue el estado real del pin: presionar al bajar, soltar al
     // subir. Mantenerlo presionado arrastra, como un mouse normal.
     const uint8_t BOTONES_MOUSE[3] = {MOUSE_LEFT, MOUSE_RIGHT, MOUSE_MIDDLE};

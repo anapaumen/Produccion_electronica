@@ -1,6 +1,6 @@
 # Estado actual del proyecto
 
-**Última actualización:** 2026-12-01
+**Última actualización:** 2026-12-03
 
 ## Fase actual
 
@@ -194,6 +194,23 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 - **Sketch actual (verificado contra el código el 2026-12-01): `ENVIAR_CLICS = true`** (ya no es `false`; el dato anterior estaba desactualizado). Los clics del mouse están habilitados, no solo el movimiento del cursor. Pendiente: confirmar si sigue el problema de que el cursor se movía más lento al agregar ESP-NOW.
 
 ## Historial
+
+### 2026-12-03 (demo ESP-NOW probada: garra+Y+selector OK, motor Z con falla; switch de modo agregado)
+- **Prueba end-to-end confirmada por la usuaria:** con `control_robot_esp_now.ino` en el robot y el `mouseconadapparagarra.ino` actualizado en el guante, los botones del guante mueven la garra, cambian de actuador (MED) y mueven el motor Y correctamente por ESP-NOW. **El motor Z recibe la señal (vibra) pero no gira.**
+- **Diagnóstico del motor Z (en curso, no resuelto):**
+  - Límite de corriente de la fuente subido de 0.3 A a 1 A: sin cambio (no era la causa; el VREF del DRV8825, no el límite de la fuente, regula la corriente real al motor).
+  - Falla en ambos sentidos de giro → se descarta obstrucción mecánica de un solo lado.
+  - VREF de U1 medido en 0.263 V, prácticamente igual al de referencia (~0.257 V) → sin desvío.
+  - Continuidad de las bobinas del 17HS4401 original: ~3 Ω cada par (1-2 y 3-4) por separado, sin corto entre fases → bobinas sanas.
+  - **Prueba de intercambio de motores entre P1 y P2 (módulos U1/U2 sin mover):** la falla se fue con el motor, no con el driver ni la placa — el motor originalmente en Z, movido a la posición de Y, sigue sin girar; el motor originalmente en Y, movido a la posición de Z, gira bien. Esto apuntaba a que el motor 17HS4401 original estaba dañado físicamente.
+  - **Se probó un motor de repuesto 17HS2408** (NEMA17, corriente nominal 0.6 A — investigado por Claude vía web, ver fuentes: datasheetcafe.com/17hs2408-datasheet-stepper-motor, digitalzakka.com; el límite de corriente ya puesto, ~0.5 A, es seguro para este motor sin reajustar VREF). **Resultado: el motor nuevo hace lo mismo** — se tensa al recibir el comando y se destensa sin girar, intermitente (de varios intentos, giró bien 2 veces).
+  - **Conclusión actual:** como dos motores distintos fallan igual en la misma posición/conexión, ya no parece ser el motor — se sospecha una conexión floja en el circuito de Z (posiblemente el módulo U1 no completamente asentado en su socket, movido al manipular U3 al lado hoy mismo, o el conector P1). **Se pidió a la usuaria reasentar firmemente U1 y P1 con todo apagado y repetir la prueba varias veces seguidas; pendiente su resultado.**
+  - Importante para la próxima sesión: si los cables de los motores quedaron intercambiados entre P1/P2 para las pruebas de diagnóstico, regresarlos a su posición original (motor de la base → P1/Z, motor del brazo → P2/Y) antes de dar por bueno cualquier resultado, porque mientras estén cruzados los comandos "Z"/"Y" no corresponden a los ejes físicos reales.
+- **Alcance recortado por falta de tiempo (decisión de la usuaria):** no se va a implementar el sensor flex ni la pantalla del guante para esta entrega; el guante tal como está (Air Mouse + botones por ESP-NOW) se considera suficiente para la demo. Esas dos funciones quedan pendientes para después.
+- **Garra: tiempo máximo de movimiento reducido de 1.5 s a 0.4 s** (`G_MAX_RUN_MS` en `control_robot_esp_now.ino`, también copiado a `prueba_motor_garra.ino` si aplica) porque el mecanismo de la garra no tiene recorrido para 1.5 s continuos; se repite el botón si se necesita más recorrido.
+- **Switch de modo (SW5, IO26) implementado en `mouseconadapparagarra.ino`:** Modo 1 (reposo/HIGH, pull-up interno) = Air Mouse normal, sin mandar nada al robot. Modo 2 (LOW) = los botones controlan **solo la garra** (IZQ=cerrar, DER=abrir, MED=detener), sin mover el mouse ni ciclar entre Z/Y/Garra. **Supuesto de cableado sin confirmar:** reposo=HIGH=modo 1; si queda invertido, avisar para cambiar la comparación en el código.
+  - Esto simplificó también `control_robot_esp_now.ino`: `procesarComandoGuante` ya no cicla por `actuadorSeleccionado` (se quitó esa variable), ahora interpreta directo IZQ/DER/MED del guante como comandos de garra únicamente. El control por teclado (1-6, 0) sigue igual, sin cambios, para poder seguir probando Z/Y manualmente.
+  - **Pendiente crítico: este cambio de modo y la simplificación del robot no se han probado todavía** — falta subir ambos sketches actualizados y confirmar que el modo 1 sigue funcionando como mouse y que el modo 2 controla la garra sin disparar Z/Y.
 
 ### 2026-12-03 (guante controla el robot por ESP-NOW — sin probar todavía)
 - Objetivo: demo en vivo del guante controlando los 3 actuadores de forma inalámbrica (ESP-NOW), para entrega en pocas horas.
