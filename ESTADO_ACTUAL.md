@@ -193,6 +193,9 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 
 ## Historial
 
+### 2026-12-02 (identificación del cable del JGA para J2)
+- Al armar el cable del JGA (motor con encoder, conector de fábrica hacia el motor con hilos sueltos del lado de J2 — datasheet: 1 M1, 2 GND, 3 C1/A, 4 C2/B, 5 VCC, 6 M2; coincide con la serigrafía de J2 en la PCB: 1 M2, 2 GND, 3 B, 4 A, 5 3V3, 6 M1, sin inconsistencias), al medir continuidad con el cable puesto en J2 y en el motor **se detectó un pitido franco de continuidad entre A, B y GND**. Causa real: **la ESP32 estaba energizada por USB durante la medición** (no estaba desenergizada la placa); al desconectar el USB la continuidad desapareció. No es un corto ni un defecto de la PCB ni del encoder — fue la medición invalidada por tener la placa activa (el multímetro detecta caminos falsos a través de R3/R4 y la ESP32 corriendo). **Lección:** cualquier prueba de continuidad en esta placa se hace con USB y 12V totalmente desconectados. Pendiente: repetir la identificación del cable ya desenergizada y crimpar la carcasa nueva para J2 (orden: 1 M2, 2 GND, 3 C2/B, 4 C1/A, 5 VCC, 6 M1).
+
 ### 2026-12-02
 - La usuaria volvió a verificar los motores Z e Y: Y funcionó bien, luego Z no giró, y al regresar a probar Y tampoco. Sin nada raro en la fuente (12.0V, ~0A en reposo, modo CV) ni señales de daño (sin calor/ruido/olor) — descartado problema eléctrico. **Causa real: al alternar las pruebas no se volvió a subir el sketch correspondiente** (`prueba_motor_z_p1.ino` vs `prueba_motor_y_p2.ino`, pines distintos); el ESP32 se quedó con el sketch de un motor mientras se probaba el conector del otro. Confirmado y resuelto por la usuaria: subiendo el sketch correcto, **ambos motores vuelven a girar bien**. No hay hallazgo de hardware nuevo; queda como nota para no repetir la confusión.
 
