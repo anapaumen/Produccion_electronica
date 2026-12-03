@@ -13,10 +13,12 @@
 // Modo 1 = Air Mouse (botones y cursor normales, nada se manda al robot).
 // Modo 2 = control de la garra (botones NO mueven el mouse; IZQ=cerrar,
 // DER=abrir, MED=detener, se mandan por ESP-NOW al robot).
-// Supuesto de cableado: SW5 con pull-up interno, reposo=HIGH=modo 1,
-// presionado/cerrado a GND=LOW=modo 2. Si queda al reves, solo invertir
-// la comparacion de abajo.
+// SW5 es un switch momentaneo (confirmado): reposo=HIGH, LOW solo mientras
+// se presiona. Por eso se usa como alternador: un toque cambia de modo.
 int modoActual = 1;
+int lecturaModoAnterior = HIGH;
+unsigned long ultimoCambioModo = 0;
+const unsigned long DEBOUNCE_MODO_MS = 300;
 
 Adafruit_MPU6050 mpu;
 BleMouse bleMouse;
@@ -216,12 +218,17 @@ void loop() {
   unsigned long ahora = millis();
   bool conectado = bleMouse.isConnected();
 
-  int modoNuevo = (digitalRead(PIN_MODO) == LOW) ? 2 : 1;
-  if (modoNuevo != modoActual) {
-    modoActual = modoNuevo;
+  // SW5 es momentaneo (solo da LOW mientras se presiona), asi que se usa
+  // como alternador por software: un toque cambia de modo y se queda asi.
+  int lecturaModo = digitalRead(PIN_MODO);
+  if (lecturaModo == LOW && lecturaModoAnterior == HIGH &&
+      (ahora - ultimoCambioModo) > DEBOUNCE_MODO_MS) {
+    modoActual = (modoActual == 1) ? 2 : 1;
+    ultimoCambioModo = ahora;
     Serial.println(modoActual == 2 ? "Modo: GARRA (botones controlan la garra)"
                                     : "Modo: MOUSE (botones normales)");
   }
+  lecturaModoAnterior = lecturaModo;
 
   revisarPines(ahora);
 
