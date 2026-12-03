@@ -193,6 +193,11 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 
 ## Historial
 
+### 2026-12-03
+- **Encoder del JGA confirmado funcionando**: con `prueba_encoder_garra.ino`, A y B alternan entre 0 y 1 al girar el eje a mano, pulsos subiendo en ambos canales. Una corrupción puntual del Monitor Serie (caracteres basura) se debió a mover el cable USB con una pinza mientras se giraba el eje; al repetir la prueba sin mover el cable no volvió a pasar — no es un problema de hardware.
+- M1/M2 del motorreductor **no se verificaron por continuidad** (se decidió no detenerse en eso por tiempo: si quedan invertidos solo cambia el sentido de giro, se corrige en firmware o cambiando el cableado, sin riesgo).
+- Se crea `firmware/prueba_motor_garra/prueba_motor_garra.ino` (y copia en `Documents\Arduino\prueba_motor_garra\`): control de U3 (TB6612/ROB-14450) por AIN1=IO15, AIN2=IO2, PWM=IO4; comandos por Monitor Serie `a`=abrir, `c`=cerrar, `s`=detener; PWM limitado a 60% (153/255) y tiempo máximo de 1.5 s por movimiento (se detiene solo). STBY de U3 fijo en alto por hardware, no se controla desde el sketch. **Pendiente: aún no se ha energizado ni probado** — falta repetir el protocolo de seguridad de Z/Y (fuente en bajo amperaje, un solo actuador a la vez) antes de dar el primer comando de movimiento.
+
 ### 2026-12-02 (sketch de diagnóstico del encoder)
 - **Cable del JGA armado y verificado**: GND confirmado por continuidad (pin 2 de la carcasa nueva contra un GND conocido de la placa) y sin corto entre VCC y GND. M1/M2 y A/B quedan pendientes de verificar (no críticos: si quedan invertidos solo cambia el sentido de giro o de conteo, corregible en firmware).
 - Se crea `firmware/prueba_encoder_garra/prueba_encoder_garra.ino` (y copia en `Documents\Arduino\prueba_encoder_garra\`): lee A (IO34) y B (IO35) como `INPUT` (sin pull-up interno, la placa ya trae R3/R4 a 3.3V) y reporta cada cambio y un contador de pulsos por Monitor Serie (115200 baud). Pendiente: la usuaria lo compila/sube desde Arduino IDE, alimenta la placa solo con USB (sin 12V) y gira el eje del motorreductor a mano para confirmar que A y B alternan.
