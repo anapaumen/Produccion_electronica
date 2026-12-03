@@ -11,8 +11,8 @@
 #define PIN_MODO 26  // SW5: selector Mouse/Garra
 
 // Modo 1 = Air Mouse (botones y cursor normales, nada se manda al robot).
-// Modo 2 = control de la garra (botones NO mueven el mouse; IZQ=cerrar,
-// DER=abrir, MED=detener, se mandan por ESP-NOW al robot).
+// Modo 2 = control del robot (botones NO mueven el mouse; se mandan por
+// ESP-NOW: MED cambia el actuador Z->Y->Garra, IZQ=-, DER=+).
 // SW5 es un switch momentaneo (confirmado): reposo=HIGH, LOW solo mientras
 // se presiona. Por eso se usa como alternador: un toque cambia de modo.
 int modoActual = 1;
