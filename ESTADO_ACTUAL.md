@@ -12,8 +12,8 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 | 2. Dos placas por USB | ✅ Ambas cargan programa; MAC de la receptora conocida |
 | 3. MPU | ✅ **Completa.** Botones y MPU funcionando juntos en la placa nueva del guante: se subió `mouseconadapparagarra.ino`, se probó el Air Mouse completo (cursor por giroscopio + clics) y **funciona** (2026-12-01) |
 | 4. ESP-NOW sin motores | ✅ Enlace verificado con mensajes de texto (0 % pérdida). Falta implementar el paquete binario de la guía |
-| 5. Motor DC aislado | ⏭ Cuando esté la placa |
-| 6–12 | Pendientes. Adelanto: motores paso a paso Z (P1/U1) e Y (P2/U2) probados girando con VREF ajustado (2026-12-01, ver Historial) |
+| 5. Motor DC aislado | ✅ Garra (JGA + TB6612FNG en U3) probada: abre, cierra y se detiene por comando, corriente y temperatura normales (2026-12-03) |
+| 6–12 | Pendientes. Adelanto: los tres actuadores (Z, Y, garra) ya probados individualmente por separado |
 
 ## Documentos vigentes (leer estos)
 
@@ -63,7 +63,7 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 - [x] Ambos ESP32 (robot y guante).
 
 **Al armar**
-- [ ] **CRÍTICO: cambiar el módulo de U3** — tiene un A4988 (debe ser TB6612FNG/ROB-14450). No energizar la garra hasta corregirlo (ver Historial 2026-12-03).
+- [x] Módulo de U3 corregido: se cambió el A4988 por un TB6612FNG de repuesto (verificado sin daño, pin 1 alineado con la huella en Altium). Garra probada funcionando (ver Historial 2026-12-03).
 - [x] Cable del JGA: carcasa armada por función con el multímetro, GND (pin 2) y VCC (pin 5) verificados por continuidad con todo desenergizado. M1/M2 sin verificar (no crítico).
 - [ ] Probar el encoder a 3.3 V.
 - [ ] Pares de bobinas de cada 17HS4401 (pines 1-2 y 3-4 de P1/P2, ~1.5 Ω).
@@ -194,6 +194,12 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 - **Sketch actual (verificado contra el código el 2026-12-01): `ENVIAR_CLICS = true`** (ya no es `false`; el dato anterior estaba desactualizado). Los clics del mouse están habilitados, no solo el movimiento del cursor. Pendiente: confirmar si sigue el problema de que el cursor se movía más lento al agregar ESP-NOW.
 
 ## Historial
+
+### 2026-12-03 (garra funcionando — TB6612FNG en U3)
+- Resuelto el hallazgo de abajo: la usuaria tenía un TB6612FNG de repuesto (y un L298N como respaldo). Revisado sin daño visible ni corto (VM-GND y VCC-GND sin continuidad), orientación del pin 1 verificada contra la huella de U3 en Altium (`altium_robot/`, abierto en Altium Designer Viewer), y colocado en el socket de U3 en lugar del A4988.
+- Prueba con fuente **Keithley 2231A-30-3** (no la GW Instek usada con Z/Y): CH1 a 12V con límite de corriente 0.3 A, configurado por teclado (V-Set/I-Set), sin necesidad de cortocircuitar nada (a diferencia de la GW Instek). Orden de encendido: USB primero, 12V después.
+- **Se subió `prueba_motor_garra.ino` y la garra se movió correctamente con `a` (abrir) y `c` (cerrar), con `s` (detener) funcionando; corriente y temperatura normales, sin dispararse ni calentar.**
+- Con esto, **los tres actuadores del robot (Z, Y, garra) quedan probados individualmente por primera vez.** Pendiente: firmware integrado (jog, límites por software, comando de cero) y verificar M1/M2 del JGA (no crítico, solo definiría qué comando es "abrir" físicamente).
 
 ### 2026-12-03 (hallazgo crítico: módulo equivocado en U3)
 - **Antes de energizar la garra, se encontró que U3 tiene un A4988 (driver de paso a paso) en vez del TB6612FNG/ROB-14450** que requiere el motorreductor DC del JGA. Confirmado con foto: U1 y U2 sí tienen sus DRV8825 correctos; solo U3 está mal. El A4988 se controla por STEP/DIR para dos bobinas de stepper, incompatible con el esquema AIN1/AIN2/PWM que necesita el JGA — **no se puede energizar así**, riesgo de dañar el módulo, el motor o la ESP32.
