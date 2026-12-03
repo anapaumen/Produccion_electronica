@@ -4,11 +4,26 @@
 #include <WiFi.h>
 #include <esp_now.h>
 #include <esp_wifi.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_ST7789.h>
 
 #define LEFTBUTTON 32
 #define RIGHTBUTTON 33
 #define MIDDLEBUTTON 25
 #define PIN_MODO 26  // SW5: selector Mouse/Garra
+
+// --- Pantalla ST7789 (J1), SPI por software, sin CS (CS=-1 fijo en el
+// constructor). BLK fijo a 3.3V por hardware, no se controla desde aqui.
+// Resolucion puesta en 240x240 (comun en modulos ST7789 sin CS); si se ve
+// mal/incompleta o en blanco, avisar para ajustar ANCHO_PANTALLA/ALTO_PANTALLA
+// o probar con tft.init() usando otro rotation.
+#define TFT_SCK  18
+#define TFT_MOSI 5
+#define TFT_RST  17
+#define TFT_DC   16
+const int ANCHO_PANTALLA = 240;
+const int ALTO_PANTALLA = 240;
+Adafruit_ST7789 tft = Adafruit_ST7789(-1, TFT_DC, TFT_MOSI, TFT_SCK, TFT_RST);
 
 // Modo 1 = Air Mouse (botones y cursor normales, nada se manda al robot).
 // Modo 2 = control del robot (botones NO mueven el mouse; se mandan por
@@ -164,6 +179,14 @@ void alEnviar(const esp_now_send_info_t *info, esp_now_send_status_t estado) {
   }
 }
 
+void mostrarModoEnPantalla() {
+  tft.fillScreen(ST77XX_BLACK);
+  tft.setTextSize(4);
+  tft.setTextColor(modoActual == 2 ? ST77XX_RED : ST77XX_GREEN);
+  tft.setCursor(20, ALTO_PANTALLA / 2 - 20);
+  tft.print(modoActual == 2 ? "GARRA" : "MOUSE");
+}
+
 void setup() {
   Serial.begin(115200);
 
@@ -171,6 +194,10 @@ void setup() {
   pinMode(RIGHTBUTTON, INPUT_PULLUP);
   pinMode(MIDDLEBUTTON, INPUT_PULLUP);
   pinMode(PIN_MODO, INPUT_PULLUP);
+
+  tft.init(ANCHO_PANTALLA, ALTO_PANTALLA);
+  tft.setRotation(0);
+  mostrarModoEnPantalla();
 
   if (mpu.begin()) {
     mpuListo = true;
@@ -227,6 +254,7 @@ void loop() {
     ultimoCambioModo = ahora;
     Serial.println(modoActual == 2 ? "Modo: GARRA (botones controlan la garra)"
                                     : "Modo: MOUSE (botones normales)");
+    mostrarModoEnPantalla();
   }
   lecturaModoAnterior = lecturaModo;
 
