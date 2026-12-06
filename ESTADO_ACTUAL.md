@@ -1,6 +1,6 @@
 # Estado actual del proyecto
 
-**Última actualización:** 2026-12-03
+**Última actualización:** 2026-12-06 — **proyecto dado por terminado por la usuaria** (ver Historial para el estado final y los pendientes que quedaron sin resolver).
 
 ## Fase actual
 
@@ -194,6 +194,15 @@ Según las fases de la guía (`docs/Guia_programacion_guante_y_garra_ESP32.md`, 
 - **Sketch actual (verificado contra el código el 2026-12-01): `ENVIAR_CLICS = true`** (ya no es `false`; el dato anterior estaba desactualizado). Los clics del mouse están habilitados, no solo el movimiento del cursor. Pendiente: confirmar si sigue el problema de que el cursor se movía más lento al agregar ESP-NOW.
 
 ## Historial
+
+### 2026-12-06 (proyecto dado por terminado por la usuaria)
+- **La usuaria decide cerrar el proyecto aquí** (entrega ya pasada). Queda como registro final de estado para quien retome esto después.
+- **Lo que sí quedó funcionando y probado end-to-end** (sesión 2026-12-03): Air Mouse completo (cursor por giroscopio + clics por Bluetooth), ESP-NOW entre guante y robot, selector de modo SW5 (alternador por software, Modo 1 Mouse / Modo 2 Robot), y en Modo 2 el guante controlando los 3 actuadores (MED cicla Z→Y→Garra, IZQ/DER mueven el actuador seleccionado). Motor Y y la garra (JGA25-370 + TB6612FNG) confirmados moviéndose bien por el guante. Sensor flex confirmado leyendo correctamente (aunque no integrado al control).
+- **Lo que quedó sin resolver:**
+  - **Motor Z (base, DRV8825 U1/P1): nunca se logró que girara.** Diagnóstico extenso (ver entradas del 2026-12-03 abajo) descartó corriente, VREF, bobinas en corto y obstrucción mecánica; la falla parecía seguir a la posición/conexión de Z incluso probando dos motores distintos (17HS4401 original y un 17HS2408 de repuesto), lo que apuntaba a una conexión floja en el módulo U1 o el conector P1 — se pidió reasentarlos pero no se llegó a confirmar si eso lo resolvió. Queda **desactivado/desconectado** según la última sesión.
+  - **Pantalla ST7789 del guante: sin encender.** Código escrito (SPI por software, SCK18/MOSI5/RES17/DC16, sin CS) pero la luz de fondo (BLK, fija a 3.3V por hardware) nunca prendió — apunta a alimentación o soldadura en J1, no al código. Sin diagnosticar a fondo.
+  - **Último problema reportado (2026-12-04), sin resolver:** después de desconectar/desactivar el motor Z, el guante dejó de responder — ni Bluetooth conectaba ni la garra respondía por ESP-NOW — y además no se pudo volver a subir el sketch (error de conexión USB/bootloader: "Failed to connect to ESP32 ... serial TX path seems to be down"). No se confirmó si el guante seguía corriendo el firmware anterior (no se llegó a revisar el Monitor Serie sin intentar subir) ni la causa de fondo. **Posibles puntos de partida para quien retome:** revisar alimentación/batería del guante, probar con otro cable/puerto USB, y revisar si algo se desconectó físicamente en el guante al trabajar en el motor Z del robot (son placas separadas, pero vale la pena descartarlo).
+- **Todo el código, documentación e historial quedan sincronizados en GitHub** (`https://github.com/anapaumen/Produccion_electronica`, commit `b1b94ab` en adelante hasta este cierre) — nada quedó solo en local. Cualquier sesión futura puede retomar desde aquí leyendo este archivo y `CONTEXTO_RAPIDO.md`.
 
 ### 2026-12-03 (pausa de sesión — switch confirmado, flex confirmado, pantalla y motor Z pendientes)
 - **SW5 (selector de modo) confirmado funcionando**: resultó ser un switch **momentáneo** (da LOW solo mientras se presiona), no de palanca fija como se asumió al inicio. Se cambió el código de `mouseconadapparagarra.ino` para usarlo como **alternador por software** (un toque cambia de modo y se queda así; debounce de 300 ms). Modo 1 = Air Mouse normal. Modo 2 = control del robot: **MED cicla el actuador seleccionado (Z→Y→Garra→Z...)**, IZQ/DER son acción negativa/positiva — se restauró este comportamiento (la primera versión solo dejaba controlar la garra en modo 2, pero la usuaria pidió que modo 2 controle los 3 actuadores como antes). En modo 1 no se manda nada por ESP-NOW al robot.
